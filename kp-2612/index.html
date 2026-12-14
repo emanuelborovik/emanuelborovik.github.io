@@ -450,6 +450,13 @@ h3{font-weight:600!important}
 .arrows button{background:var(--fill)!important;border:0!important;color:var(--blue)!important}
 .fz h3.z{font-size:17px!important;font-weight:600!important}.fz h3.z small{color:var(--mut)!important;font-weight:400!important}
 footer{color:var(--mut)!important;font-size:12px!important}
+.sgh{margin:16px 0 6px!important;font-size:13px;font-weight:600;color:var(--mut)!important;text-transform:uppercase;letter-spacing:.02em}
+.sg2{display:flex;flex-direction:column;background:var(--fill);border-radius:12px;overflow:hidden}
+.sg2 button{display:flex;gap:12px;align-items:center;text-align:left;min-height:56px;padding:8px 14px;border:0;background:transparent;color:var(--ink);width:100%;border-bottom:.5px solid var(--line)}
+.sg2 button:last-child{border-bottom:0}
+.sg2 button::after{content:"›";margin-left:auto;font-size:22px;color:#c4c4c7}
+.sg2 i{flex:none;width:12px;height:12px;border-radius:50%}
+.sg2 b{display:block;font-weight:500;font-size:17px}.sg2 small{color:var(--mut);font-size:14px}
 .mhint{background:var(--blue)!important;color:#fff!important;font-weight:600!important}
 </style>
 <footer>Fahrzeiten, Preise und Termine sind Richtwerte, Stand Dezember 2026. Frag vor Ort kurz nach. Fotos von Wikimedia Commons, Urheber und Lizenz stehen jeweils am Bild.</footer>
@@ -697,7 +704,8 @@ document.getElementById("zr").addEventListener("click",()=>applyLay());
 applyLay();
 let ME=null;const GW=el("g",{},Z);
 const MOO={kp:{4:["Haad Yao",99.9720,9.7780],6:["Wok Tum",99.9835,9.7400],7:["Chaloklum",100.0035,9.7855],8:["Sri Thanu",99.9700,9.7520]},bt:{1:["Ban Tai West",100.0090,9.7060],2:["Ban Tai West",100.0090,9.7040],3:["Ban Tai",100.0230,9.7030],5:["Thong Nai Pan",100.0570,9.7720],6:["Haad Rin",100.0640,9.6775]}};
-function parseAddr(s){const m=String(s||"").match(/(?:moo|m\.|หมู่(?:ที่)?)\s*(\d{1,2})/i);if(!m)return null;const n=+m[1];const t=/ban\s*tai|บ้านใต้|baantai/i.test(s)?"bt":"kp";const e=MOO[t][n];return e?{name:e[0],lat:e[2],lon:e[1],moo:n}:null}
+const PLACEKW=[[/hin\s*kong/i,"Hin Kong",99.9790,9.7480],[/wok\s*tum|woktum|nai\s*wok/i,"Wok Tum",99.9835,9.7400],[/s(r)?i\s*thanu|srithanu/i,"Sri Thanu",99.9700,9.7520],[/ha+d\s*yao|had\s*yao/i,"Haad Yao",99.9720,9.7780],[/ha+d\s*salad/i,"Haad Salad",99.9760,9.7870],[/mae\s*ha+d/i,"Mae Haad",99.9822,9.7958],[/chalo(k|c)\s*lum|chaloklum/i,"Chaloklum",100.0035,9.7855],[/thong\s*nai\s*pan/i,"Thong Nai Pan",100.0570,9.7720],[/ha+d\s*rin|hadrin/i,"Haad Rin",100.0640,9.6775],[/ban\s*khai|baan\s*khai/i,"Ban Khai",100.0450,9.6985],[/thong\s*sala|thongsala/i,"Thong Sala",99.9880,9.7140],[/ban\s*tai|baan\s*tai/i,"Ban Tai",100.0345,9.7040]];
+function parseAddr(s){for(const [re,n,lo,la] of PLACEKW){if(re.test(s))return{name:n,lat:la,lon:lo,moo:null}}const m=String(s||"").match(/(?:moo|m\.|หมู่(?:ที่)?)\s*(\d{1,2})/i);if(!m)return null;const n=+m[1];const t=/ban\s*tai|บ้านใต้|baantai/i.test(s)?"bt":"kp";const e=MOO[t][n];return e?{name:e[0],lat:e[2],lon:e[1],moo:n}:null}
 function parseLL(s){s=String(s||"").replace(/,(?=\d{3,}\b)/g,".");const nums=(s.match(/-?\d{1,3}\.\d{3,}/g)||[]).map(Number);
 for(let i=0;i<nums.length-1;i++){const a=nums[i],b=nums[i+1];if(a>9.4&&a<10.1&&b>99.7&&b<100.4)return[a,b];if(b>9.4&&b<10.1&&a>99.7&&a<100.4)return[b,a]}
 const dms=[...s.matchAll(/(\d{1,3})°\s*(\d{1,2})['’′]\s*([\d.]+)?["”″]?\s*([NSEO])/gi)].map(m=>(+m[1]+ +m[2]/60+(+m[3]||0)/3600));if(dms.length>=2&&dms[0]>9.4&&dms[0]<10.1)return[dms[0],dms[1]];return null}
@@ -712,9 +720,9 @@ const reg=near[0]?RN[near[0].p.reg].n:"";const home=distKm(x,y,D.start[0],D.star
 poi.innerHTML=`<div class="pc"><div class="b"><h3 style="font-size:22px">${home<0.4&&!ME.approx?"Du bist bei eurer Unterkunft":"Du bist "+(reg?"im "+reg:"auf der Insel")}</h3><p class="hint" style="margin-top:4px">In der Nähe von ${esc(near[0].p.n)}</p><div class="addhere"><button id="addFood"><span>+</span>Essen hier eintragen</button><button id="addPlace"><span>+</span>Ort hier eintragen</button></div>${ME.approx?`<p class="hint" style="margin-top:4px">Ungefähr, aus der Adresse</p>`:""}
 <div class="ride"><div><span>ZUR UNTERKUNFT</span><b>${fmt(home)}</b></div><div><span>FAHRZEIT ETWA</span><b>${Math.max(2,Math.round(home*1.45/24*60))} Min.</b></div></div>
 <div class="nav2"><a class="gm am" href="https://maps.apple.com/?daddr=9.7736334,100.0049516&dirflg=d">Heimweg in Apple Karten</a></div>
-<details class="more"><summary>In der Nähe</summary><div class="mlist">${near.map(n=>`<button data-i="${n.i}"><i style="background:${CAT[n.p.cat][1]}"></i><span><b>${esc(n.p.n)}</b><small>${CAT[n.p.cat][0]} · ${fmt(n.d)} Luftlinie</small></span></button>`).join("")}</div></details>
+${sugg(x,y)}
 <div class="rowb" style="margin-top:12px"><button id="meNew">Neu</button></div></div></div>`;
-poi.querySelectorAll(".mlist button").forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+poi.querySelectorAll(".sg2 button[data-i]").forEach(b=>b.onclick=()=>pick(+b.dataset.i));poi.querySelectorAll(".sg2 button[data-z]").forEach(b=>b.onclick=()=>showFood(+b.dataset.z));poi.querySelectorAll(".sg2 button[data-m]").forEach(b=>b.onclick=()=>showMark(b.dataset.m));
 document.getElementById("meNew").onclick=whereForm;
 const add=t=>{tmp={id:"tmp",kind:"v",typ:t,stars:0,name:"",note:"",x,y,ts:Date.now()};drawMarks();form(tmp,true)};document.getElementById("addFood").onclick=()=>add("essen");document.getElementById("addPlace").onclick=()=>add("ort")}
 function whereForm(){clear();poi.innerHTML=`<div class="pc"><div class="b"><h3>Wo bin ich?</h3>
@@ -723,8 +731,28 @@ function whereForm(){clear();poi.innerHTML=`<div class="pc"><div class="b"><h3>W
 const inp=document.getElementById("wIn"),er=document.getElementById("wErr");inp.oninput=()=>{er.hidden=true};
 const go=()=>{let ll=parseLL(inp.value),approx=null;if(!ll){const a=parseAddr(inp.value);if(a){ll=[a.lat,a.lon];approx=a}}if(!ll){er.textContent=inp.value.trim()?"Kein Standort erkannt.":"Erst einfügen.";er.hidden=false;return}
 const [x,y]=toXY(ll[0],ll[1]);if(x<-20||y<-20||x>D.w+20||y>D.h+20){er.textContent="Nicht auf Koh Phangan.";er.hidden=false;return}
-ME={x,y,lat:ll[0],lon:ll[1],ts:Date.now(),approx:approx?approx.name+" (Moo "+approx.moo+")":null};try{sessionStorage.setItem("kp_me",JSON.stringify(ME))}catch(e){}showMe()};
+ME={x,y,lat:ll[0],lon:ll[1],ts:Date.now(),approx:approx?approx.name+(approx.moo?" (Moo "+approx.moo+")":""):null};try{sessionStorage.setItem("kp_me",JSON.stringify(ME))}catch(e){}showMe()};
 document.getElementById("wGo").onclick=go;inp.addEventListener("paste",()=>setTimeout(go,60));inp.addEventListener("keydown",e=>{if(e.key==="Enter")go()});setTimeout(()=>inp.focus(),60)}
 document.getElementById("goWhere").onclick=()=>{whereForm();window.scrollTo({top:0,behavior:"smooth"})};
 try{const s=JSON.parse(sessionStorage.getItem("kp_me")||"null");if(s&&Date.now()-s.ts<3*36e5){ME=s;drawMe()}}catch(e){}
-}</script><script>{const V="20261214233147";const chk=()=>fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v&&j.v!==V){const u=new URL(location.href);if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString())}}}).catch(()=>{});chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});}</script></body></html>
+
+const estMin=d=>Math.max(2,Math.round(d*1.4/24*60));
+const fmtD=d=>d<1?Math.round(d*1000/10)*10+" m":d.toFixed(1).replace(".",",")+" km";
+function sugg(x,y){const D2=(a,b)=>distKm(x,y,a,b);
+const row=(attr,dot,name,sub,d)=>`<button ${attr}><i style="background:${dot}"></i><span><b>${esc(name)}</b><small>${sub} · ${fmtD(d)} · ca. ${estMin(d)} Min.</small></span></button>`;
+const food=FZ.map(([z,key,sub,L],zi)=>({zi,z,L,d:D2(RT[key].x,RT[key].y)})).filter(f=>f.d<4).sort((a,b)=>a.d-b.d).slice(0,2);
+const see=POI.map((p,i)=>({p,i,d:D2(p.x,p.y)})).filter(o=>!["ort","gym"].includes(o.p.cat)&&o.d<7).sort((a,b)=>a.d-b.d).slice(0,5);
+const wish=MARKS.filter(m=>m.kind==="w").map(m=>{const p=m.poi?POI.find(q=>q.id===m.poi):null;return{m,d:D2(p?p.x:m.x,p?p.y:m.y)}}).filter(o=>o.d<7).sort((a,b)=>a.d-b.d).slice(0,3);
+let sun="";try{const st=sunTimes(new Date()).set;const left=(st-new Date())/6e4;if(left>0&&left<150){const west=["zen","secret","haadyao","maehaad"].map(id=>{const i=POI.findIndex(p=>p.id===id);return{i,p:POI[i],d:D2(POI[i].x,POI[i].y)}}).sort((a,b)=>a.d-b.d)[0];
+sun=`<p class="sgh">Sonnenuntergang um ${hm(st)}</p><div class="sg2">${row(`data-i="${west.i}"`,"#ff9500",west.p.n,"Sunset-Spot",west.d)}</div>`}}catch(e){}
+return `${sun}${wish.length?`<p class="sgh">Auf deiner Merkliste</p><div class="sg2">${wish.map(o=>o.m.poi?row(`data-i="${POI.findIndex(p=>p.id===o.m.poi)}"`,"#ff2d55",o.m.name,"Gemerkt",o.d):row(`data-m="${esc(o.m.id)}"`,"#ff2d55",o.m.name,"Gemerkt",o.d)).join("")}</div>`:""}
+<p class="sgh">Sehenswert in der Nähe</p><div class="sg2">${see.map(o=>row(`data-i="${o.i}"`,CAT[o.p.cat][1],o.p.n,CAT[o.p.cat][0],o.d)).join("")||'<p class="hint">Nichts im Umkreis von 7 km.</p>'}</div>
+${food.length?`<p class="sgh">Essen in der Nähe</p><div class="sg2">${food.map(f=>row(`data-z="${f.zi}"`,"#ffb35c",f.z,f.L.length+(f.L.length===1?" Tipp":" Tipps"),f.d)).join("")}</div>`:""}`}
+const pick0=pick;pick=function(i){pick0(i);const p=POI[i];if(!ME||Date.now()-ME.ts>3*36e5)return;
+cancelAnimationFrame(anim);scoot.setAttribute("display","none");route.setAttribute("display","none");halo.setAttribute("display","none");boat.setAttribute("display","none");
+const d=`M${ME.x},${ME.y}L${p.x},${p.y}`;route.setAttribute("d",d);halo.setAttribute("d",d);route.style.strokeDasharray="6 7";route.setAttribute("display","");halo.setAttribute("display","none");
+const x0=Math.min(ME.x,p.x),y0=Math.min(ME.y,p.y);fit({x:x0,y:y0,width:Math.abs(ME.x-p.x),height:Math.abs(ME.y-p.y)},40,7);
+const dist=distKm(ME.x,ME.y,p.x,p.y);const rd=poi.querySelector(".ride");if(rd)rd.innerHTML=`<div><span>VON DIR</span><b>${fmtD(dist)}</b></div><div><span>FAHRZEIT ETWA</span><b>${estMin(dist)} Min.</b></div>`;
+const t=poi.querySelector(".t");if(t&&!poi.querySelector(".fromme")){const n=document.createElement("p");n.className="hint fromme";n.style.margin="-6px 0 8px";n.textContent="Luftlinie ab deinem Standort";t.after(n)}};
+const clear2=clear;clear=function(){clear2();route.style.strokeDasharray=""};
+}</script><script>{const V="20261214233847";const chk=()=>fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v&&j.v!==V){const u=new URL(location.href);if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString())}}}).catch(()=>{});chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});}</script></body></html>
