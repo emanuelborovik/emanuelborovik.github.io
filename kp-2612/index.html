@@ -38,6 +38,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lchips button i svg{width:14px;height:14px}
 .lchips button[aria-pressed=true]{background:#3a3a3c;color:#fff}
 .lchips button[aria-pressed=true] i{opacity:1}
+.acts5{display:grid!important;grid-template-columns:repeat(5,1fr);gap:8px!important;padding:12px 12px 0;overflow:visible!important}
+.acts5 button,.acts5 .sunb,.acts5 .wherebtn{flex-direction:column!important;justify-content:center!important;gap:5px!important;min-height:64px!important;padding:8px 2px!important;border-radius:16px!important;font-size:12px!important;font-weight:600!important;background:#2c2c2e!important;color:#fff!important;display:flex!important;align-items:center!important}
+.acts5 button::before{display:none!important}
+.acts5 svg{width:22px!important;height:22px!important;flex:none}
+.acts5 .wherebtn{background:#0a84ff!important}
+.acts5 .sunb svg{stroke:#ff9f0a}.acts5 .sunb span{color:#fff!important}
+.acts5 .minebtn svg{stroke:#ffd60a}.acts5 #goVilla svg{stroke:#c6f36b}.acts5 #goGym svg{stroke:#ff7ad9}
+.acts5 #mcnt{color:rgba(235,235,245,.6)}
+.acts5 button span{font-size:11px!important;letter-spacing:-.01em;white-space:nowrap}.acts5 #mcnt{font-size:11px!important}
 </style>
 </head>
 <body>
@@ -68,7 +77,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top{flex-wrap:wrap}
 #map .me .d{stroke:#fff}
 </style>
-<header class="top"><h1>Koh Phangan</h1><span class="mine"><button id="goSun" class="sunb" aria-label="Sonnenuntergang heute"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 13h1" /> <path d="M20 13h1" /> <path d="M5.6 6.6l.7 .7" /> <path d="M18.4 6.6l-.7 .7" /> <path d="M8 13a4 4 0 1 1 8 0" /> <path d="M3 17h18" /> <path d="M7 20h5" /> <path d="M16 20h1" /> <path d="M12 5v-1" /> </svg><span id="sunT">–</span></button><button id="goWhere" class="wherebtn">Wo bin ich?</button><button id="goMine" class="minebtn">Meine<span id="mcnt">0</span></button><button id="goVilla">Zuhause</button><button id="goGym">Gym</button></span></header>
+<header class="top"><h1>Koh Phangan</h1></header>
 <style>
 .mapcard{background:var(--bg2);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:grid}
 @media(min-width:900px){.mapcard{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
@@ -208,6 +217,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <button class="zr1" id="zr" aria-label="Ganze Insel zeigen">Insel</button>
 <div class="sbar"><span id="sbl">1 km</span><div id="sbar"></div></div>
 <span class="osm">&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Relief: Mapzen/AWS Terrain Tiles</span></div>
+<div class="mine acts5"><button id="goSun" class="sunb" aria-label="Sonnenuntergang heute"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 13h1" /> <path d="M20 13h1" /> <path d="M5.6 6.6l.7 .7" /> <path d="M18.4 6.6l-.7 .7" /> <path d="M8 13a4 4 0 1 1 8 0" /> <path d="M3 17h18" /> <path d="M7 20h5" /> <path d="M16 20h1" /> <path d="M12 5v-1" /> </svg><span id="sunT">–</span></button><button id="goWhere" class="wherebtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18.5l7.265 2.463c.196 .077 .42 .032 .57 -.116a.548 .548 0 0 0 .134 -.572l-7.969 -17.275l-7.97 17.275a.547 .547 0 0 0 .135 .572c.15 .148 .374 .193 .57 .116l7.265 -2.463" /></svg><span>Standort</span></button><button id="goMine" class="minebtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z" /></svg><span>Meine <span id="mcnt">0</span></span></button><button id="goVilla"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l-2 0l9 -9l9 9l-2 0" /><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" /><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" /></svg><span>Zuhause</span></button><button id="goGym"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h1" /><path d="M6 8h-2a1 1 0 0 0 -1 1v6a1 1 0 0 0 1 1h2" /><path d="M6 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1 -1v-10a1 1 0 0 0 -1 -1h-1a1 1 0 0 0 -1 1z" /><path d="M9 12h6" /><path d="M15 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1 -1v-10a1 1 0 0 0 -1 -1h-1a1 1 0 0 0 -1 1z" /><path d="M18 8h2a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-2" /><path d="M22 12h-1" /></svg><span>Gym</span></button></div>
 <div class="lchips" id="lchips"></div>
 <div class="mside">
 <div id="mf" hidden></div>
@@ -783,4 +793,4 @@ const clear2=clear;clear=function(){clear2();route.style.strokeDasharray=""};
 document.getElementById("zr").addEventListener("click",()=>{poi.innerHTML=""});
 
 (()=>{try{const q=new URLSearchParams(location.search).get("ll");if(q){const ll=parseLL(q.replace(/\s/g,""))||parseLL(q);if(ll)setTimeout(()=>setME(ll[0],ll[1]),400)}}catch(e){}})();
-}</script><script>{const V="20261215000251";const chk=()=>fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v&&j.v!==V){const u=new URL(location.href);if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString())}}}).catch(()=>{});chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});}</script></body></html>
+}</script><script>{const V="20261215000730";const chk=()=>fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v&&j.v!==V){const u=new URL(location.href);if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString())}}}).catch(()=>{});chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});}</script></body></html>
