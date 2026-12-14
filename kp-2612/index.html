@@ -715,14 +715,15 @@ function parseLL(s){s=String(s||"").replace(/,(?=\d{3,}\b)/g,".");const nums=(s.
 for(let i=0;i<nums.length-1;i++){const a=nums[i],b=nums[i+1];if(a>9.4&&a<10.1&&b>99.7&&b<100.4)return[a,b];if(b>9.4&&b<10.1&&a>99.7&&a<100.4)return[b,a]}
 const dms=[...s.matchAll(/(\d{1,3})°\s*(\d{1,2})['’′]\s*([\d.]+)?["”″]?\s*([NSEO])/gi)].map(m=>(+m[1]+ +m[2]/60+(+m[3]||0)/3600));if(dms.length>=2&&dms[0]>9.4&&dms[0]<10.1)return[dms[0],dms[1]];return null}
 const toXY=(lat,lon)=>[(lon-99.95)*4000*KC,(9.81-lat)*4000];
-function drawMe(){GW.innerHTML="";if(!ME)return;const r=8/Math.pow(k,.8);if(ME.approx)el("circle",{cx:ME.x,cy:ME.y,r:22,fill:"#3fa7ff",opacity:.18,stroke:"#3fa7ff","stroke-width":1.5/k,"stroke-dasharray":`${4/k} ${3/k}`},GW);el("circle",{cx:ME.x,cy:ME.y,r:r*2.4,fill:"#3fa7ff",opacity:.25},GW);el("circle",{cx:ME.x,cy:ME.y,r,fill:"#3fa7ff",stroke:"#fff","stroke-width":2.5/k},GW);const t=el("text",{x:ME.x+r*1.6,y:ME.y+4/k,"font-size":12/k,"stroke-width":3/k,class:"ml"},GW);t.textContent=ME.approx?"Ungefähr hier":"Du bist hier"}
+function drawMe(){GW.innerHTML="";if(!ME)return;const r=8/Math.pow(k,.8);if(ME.acc&&!ME.approx)el("circle",{cx:ME.x,cy:ME.y,r:Math.max(ME.acc/27.8,1),fill:"#3fa7ff",opacity:.12},GW);if(ME.approx)el("circle",{cx:ME.x,cy:ME.y,r:22,fill:"#3fa7ff",opacity:.18,stroke:"#3fa7ff","stroke-width":1.5/k,"stroke-dasharray":`${4/k} ${3/k}`},GW);el("circle",{cx:ME.x,cy:ME.y,r:r*2.4,fill:"#3fa7ff",opacity:.25},GW);el("circle",{cx:ME.x,cy:ME.y,r,fill:"#3fa7ff",stroke:"#fff","stroke-width":2.5/k},GW);const t=el("text",{x:ME.x+r*1.6,y:ME.y+4/k,"font-size":12/k,"stroke-width":3/k,class:"ml"},GW);t.textContent=ME.approx?"Ungefähr hier":"Du bist hier"}
+
 const drawMarks0=drawMarks;drawMarks=function(){drawMarks0();drawMe()};
 function distKm(x1,y1,x2,y2){return Math.hypot(x1-x2,y1-y2)*27.8/1000}
 function showMe(){const {x,y,lat,lon}=ME;clear();drawMe();
 S.transition().duration(700).call(zoom.transform,d3.zoomIdentity.translate(D.w/2,D.h/2).scale(Math.max(k,3.5)).translate(-x,-y));
 const near=POI.map((p,i)=>({p,i,d:distKm(x,y,p.x,p.y)})).sort((a,b)=>a.d-b.d).slice(0,4);
 const reg=near[0]?RN[near[0].p.reg].n:"";const home=distKm(x,y,D.start[0],D.start[1]);const fmt=d=>d<1?Math.round(d*1000/10)*10+" m":d.toFixed(1).replace(".",",")+" km";
-poi.innerHTML=`<div class="pc"><div class="b"><h3 style="font-size:22px">${home<0.4&&!ME.approx?"Du bist bei eurer Unterkunft":"Du bist "+(reg?"im "+reg:"auf der Insel")}</h3><p class="hint" style="margin-top:4px">In der Nähe von ${esc(near[0].p.n)}</p><div class="addhere"><button id="addFood"><span>+</span>Essen hier eintragen</button><button id="addPlace"><span>+</span>Ort hier eintragen</button></div>${ME.approx?`<p class="hint" style="margin-top:4px">Ungefähr, aus der Adresse</p>`:""}
+poi.innerHTML=`<div class="pc"><div class="b"><h3 style="font-size:22px">${home<0.4&&!ME.approx?"Du bist bei eurer Unterkunft":"Du bist "+(reg?"im "+reg:"auf der Insel")}</h3><p class="hint" style="margin-top:4px">In der Nähe von ${esc(near[0].p.n)}</p><div class="addhere"><button id="addFood"><span>+</span>Essen hier eintragen</button><button id="addPlace"><span>+</span>Ort hier eintragen</button></div>${ME.approx?`<p class="hint" style="margin-top:4px">Ungefähr, aus der Adresse</p>`:ME.acc?`<p class="hint" style="margin-top:4px">GPS, auf ±${Math.round(ME.acc)} m genau</p>`:""}
 <div class="ride"><div><span>ZUR UNTERKUNFT</span><b>${fmt(home)}</b></div><div><span>FAHRZEIT ETWA</span><b>${Math.max(2,Math.round(home*1.45/24*60))} Min.</b></div></div>
 <div class="nav2"><a class="gm am" href="https://maps.apple.com/?daddr=9.7736334,100.0049516&dirflg=d">Heimweg in Apple Karten</a></div>
 ${sugg(x,y)}
@@ -730,15 +731,24 @@ ${sugg(x,y)}
 poi.querySelectorAll(".sg2 button[data-i]").forEach(b=>b.onclick=()=>pick(+b.dataset.i));poi.querySelectorAll(".sg2 button[data-z]").forEach(b=>b.onclick=()=>showFood(+b.dataset.z));poi.querySelectorAll(".sg2 button[data-m]").forEach(b=>b.onclick=()=>showMark(b.dataset.m));
 document.getElementById("meNew").onclick=whereForm;
 const add=t=>{tmp={id:"tmp",kind:"v",typ:t,stars:0,name:"",note:"",x,y,ts:Date.now()};drawMarks();form(tmp,true)};document.getElementById("addFood").onclick=()=>add("essen");document.getElementById("addPlace").onclick=()=>add("ort")}
+function setME(lat,lon,approx,acc){const [x,y]=toXY(lat,lon);if(x<-20||y<-20||x>D.w+20||y>D.h+20)return false;
+ME={x,y,lat,lon,ts:Date.now(),approx:approx||null,acc:acc||null};try{sessionStorage.setItem("kp_me",JSON.stringify(ME))}catch(e){}showMe();return true}
+let GPSW=null;
+function gps(onErr){if(!navigator.geolocation){onErr&&onErr("Standort ist hier nicht verfügbar. Öffne den Guide über das App-Symbol.");return}
+const b=document.getElementById("wGps");if(b){b.textContent="Suche Standort…";b.disabled=true}
+navigator.geolocation.getCurrentPosition(p=>{const c=p.coords;if(!setME(c.latitude,c.longitude,null,c.accuracy)){onErr&&onErr("Du bist gerade nicht auf Koh Phangan.");if(b){b.textContent="Genauen Standort verwenden";b.disabled=false}return}
+if(GPSW!==null)navigator.geolocation.clearWatch(GPSW);let n=0;
+GPSW=navigator.geolocation.watchPosition(q=>{if(!ME||ME.approx)return;const [x,y]=toXY(q.coords.latitude,q.coords.longitude);ME.x=x;ME.y=y;ME.lat=q.coords.latitude;ME.lon=q.coords.longitude;ME.acc=q.coords.accuracy;drawMe();if(++n>40){navigator.geolocation.clearWatch(GPSW);GPSW=null}},()=>{},{enableHighAccuracy:true,maximumAge:5000})},
+e=>{if(b){b.textContent="Genauen Standort verwenden";b.disabled=false}onErr&&onErr(e.code===1?"Standortzugriff ist aus. Einstellungen › Datenschutz › Ortungsdienste › Safari-Websites › „Beim Verwenden“ und „Genauer Standort“ an.":"Kein GPS-Signal. Kurz warten und nochmal tippen.")},{enableHighAccuracy:true,timeout:15000,maximumAge:0})}
 function whereForm(){clear();poi.innerHTML=`<div class="pc"><div class="b"><h3>Wo bin ich?</h3>
-<div class="mform"><input id="wIn" inputmode="text" autocomplete="off" placeholder="Standort einfügen"><p id="wErr" class="warn" hidden></p><div class="rowb"><button class="ok" id="wGo">Anzeigen</button></div></div>
+<div class="mform"><div class="rowb" style="margin:0 0 10px"><button class="ok" id="wGps" style="flex:1">Genauen Standort verwenden</button></div><input id="wIn" inputmode="text" autocomplete="off" placeholder="Standort einfügen"><p id="wErr" class="warn" hidden></p><div class="rowb"><button id="wGo">Anzeigen</button></div></div>
 </div></div>`;
 const inp=document.getElementById("wIn"),er=document.getElementById("wErr");inp.oninput=()=>{er.hidden=true};
-const go=()=>{let ll=parseLL(inp.value),approx=null;if(!ll){const a=parseAddr(inp.value);if(a){ll=[a.lat,a.lon];approx=a}}if(!ll){er.textContent=inp.value.trim()?"Diese Adresse kann ich nicht genau zuordnen. Mit Koordinaten (Breitengrad, Längengrad) klappt es immer.":"Erst einfügen.";er.hidden=false;return}
-const [x,y]=toXY(ll[0],ll[1]);if(x<-20||y<-20||x>D.w+20||y>D.h+20){er.textContent="Nicht auf Koh Phangan.";er.hidden=false;return}
-ME={x,y,lat:ll[0],lon:ll[1],ts:Date.now(),approx:approx?approx.name+(approx.moo?" (Moo "+approx.moo+")":""):null};try{sessionStorage.setItem("kp_me",JSON.stringify(ME))}catch(e){}showMe()};
+const go=()=>{let ll=parseLL(inp.value),approx=null;if(!ll){const a=parseAddr(inp.value);if(a){ll=[a.lat,a.lon];approx=a}}if(!ll){er.textContent=inp.value.trim()?"Diese Adresse kann ich nicht zuordnen.":"Erst einfügen.";er.hidden=false;return}
+if(!setME(ll[0],ll[1],approx?approx.name+(approx.moo?" (Moo "+approx.moo+")":""):null)){er.textContent="Nicht auf Koh Phangan.";er.hidden=false}};
+document.getElementById("wGps").onclick=()=>gps(msg=>{er.textContent=msg;er.hidden=false});
 document.getElementById("wGo").onclick=go;inp.addEventListener("paste",()=>setTimeout(go,60));inp.addEventListener("keydown",e=>{if(e.key==="Enter")go()});setTimeout(()=>inp.focus(),60)}
-document.getElementById("goWhere").onclick=()=>{whereForm();window.scrollTo({top:0,behavior:"smooth"})};
+document.getElementById("goWhere").onclick=()=>{whereForm();document.getElementById("wGps").click();window.scrollTo({top:0,behavior:"smooth"})};
 try{const s=JSON.parse(sessionStorage.getItem("kp_me")||"null");if(s&&Date.now()-s.ts<3*36e5){ME=s;drawMe()}}catch(e){}
 
 const estMin=d=>Math.max(2,Math.round(d*1.4/24*60));
@@ -761,4 +771,6 @@ const dist=distKm(ME.x,ME.y,p.x,p.y);const rd=poi.querySelector(".ride");if(rd)r
 const t=poi.querySelector(".t");if(t&&!poi.querySelector(".fromme")){const n=document.createElement("p");n.className="hint fromme";n.style.margin="-6px 0 8px";n.textContent="Luftlinie ab deinem Standort";t.after(n)}};
 const clear2=clear;clear=function(){clear2();route.style.strokeDasharray=""};
 document.getElementById("zr").addEventListener("click",()=>{poi.innerHTML=""});
-}</script><script>{const V="20261214234935";const chk=()=>fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v&&j.v!==V){const u=new URL(location.href);if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString())}}}).catch(()=>{});chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});}</script></body></html>
+
+(()=>{try{const q=new URLSearchParams(location.search).get("ll");if(q){const ll=parseLL(q.replace(/\s/g,""))||parseLL(q);if(ll)setTimeout(()=>setME(ll[0],ll[1]),400)}}catch(e){}})();
+}</script><script>{const V="20261214235235";const chk=()=>fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v&&j.v!==V){const u=new URL(location.href);if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString())}}}).catch(()=>{});chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});}</script></body></html>
