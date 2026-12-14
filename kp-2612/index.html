@@ -202,7 +202,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <span class="osm">&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Relief: Mapzen/AWS Terrain Tiles</span></div>
 <div class="mside">
 <div id="mf" hidden></div>
-<div id="poi"><div class="pc"><div class="b"><h3>Wohin geht's?</h3><p class="hint" style="margin-top:6px">Tippe einen Punkt an, dann siehst du die Roller-Route ab eurer Unterkunft.</p><details class="more"><summary>So funktioniert die Karte</summary><p>Das grüne Haus ist eure Unterkunft. Die Symbole zeigen Strände, Aussichtspunkte, Wasserfälle, Tempel und Orte, die orangen Kästchen Essens-Orte. Über „Legende“ oben links blendest du Tempel, Essen und Orte ein oder aus, schaltest die Fahrzeit-Karte an oder markierst eigene Orte. Beim Reinzoomen erscheinen Namen und Häuser. Mit zwei Fingern zoomen und ziehen. Dicke Linien sind Hauptstraßen, gestrichelte Linien Schotterpisten. Unter der Karte kannst du alle Bereiche auf- und zuklappen.</p></details></div></div></div>
+<div id="poi"><div class="pc"><div class="b"><p class="hint">Tippe einen Punkt an.</p></div></div></div>
 </div>
 </div>
 </section>
@@ -602,21 +602,20 @@ function showMe(){const {x,y,lat,lon}=ME;clear();drawMe();
 S.transition().duration(700).call(zoom.transform,d3.zoomIdentity.translate(D.w/2,D.h/2).scale(Math.max(k,3.5)).translate(-x,-y));
 const near=POI.map((p,i)=>({p,i,d:distKm(x,y,p.x,p.y)})).sort((a,b)=>a.d-b.d).slice(0,4);
 const reg=near[0]?RN[near[0].p.reg].n:"";const home=distKm(x,y,D.start[0],D.start[1]);const fmt=d=>d<1?Math.round(d*1000/10)*10+" m":d.toFixed(1).replace(".",",")+" km";
-poi.innerHTML=`<div class="pc"><div class="b"><span class="tag" style="background:#3fa7ff;color:#071a16">Dein Standort</span><h3 style="margin-top:10px;font-size:22px">${home<0.4&&!ME.approx?"Du bist bei eurer Unterkunft":"Du bist "+(reg?"im "+reg:"auf der Insel")}</h3><p class="hint" style="margin-top:4px">In der Nähe von ${esc(near[0].p.n)}</p><div class="addhere"><button id="addFood"><span>+</span>Essen hier eintragen</button><button id="addPlace"><span>+</span>Ort hier eintragen</button></div>${ME.approx?`<div class="warn">Aus der Adresse erkannt: ${esc(ME.approx)}. Das ist nur ungefähr, im Umkreis von etwa 1 km. Für den genauen Punkt nimm den Kurzbefehl.</div>`:""}
+poi.innerHTML=`<div class="pc"><div class="b"><h3 style="font-size:22px">${home<0.4&&!ME.approx?"Du bist bei eurer Unterkunft":"Du bist "+(reg?"im "+reg:"auf der Insel")}</h3><p class="hint" style="margin-top:4px">In der Nähe von ${esc(near[0].p.n)}</p><div class="addhere"><button id="addFood"><span>+</span>Essen hier eintragen</button><button id="addPlace"><span>+</span>Ort hier eintragen</button></div>${ME.approx?`<p class="hint" style="margin-top:4px">Ungefähr, aus der Adresse</p>`:""}
 <div class="ride"><div><span>ZUR UNTERKUNFT</span><b>${fmt(home)}</b></div><div><span>FAHRZEIT ETWA</span><b>${Math.max(2,Math.round(home*1.45/24*60))} Min.</b></div></div>
 <div class="nav2"><a class="gm am" href="https://maps.apple.com/?daddr=9.7736334,100.0049516&dirflg=d">Heimweg in Apple Karten</a></div>
-<details class="more" open><summary>Was ist in der Nähe?</summary><div class="mlist">${near.map(n=>`<button data-i="${n.i}"><i style="background:${CAT[n.p.cat][1]}"></i><span><b>${esc(n.p.n)}</b><small>${CAT[n.p.cat][0]} · ${fmt(n.d)} Luftlinie</small></span></button>`).join("")}</div></details>
-<div class="rowb" style="margin-top:12px"><button id="meNew">Standort neu einfügen</button></div></div></div>`;
+<details class="more"><summary>In der Nähe</summary><div class="mlist">${near.map(n=>`<button data-i="${n.i}"><i style="background:${CAT[n.p.cat][1]}"></i><span><b>${esc(n.p.n)}</b><small>${CAT[n.p.cat][0]} · ${fmt(n.d)} Luftlinie</small></span></button>`).join("")}</div></details>
+<div class="rowb" style="margin-top:12px"><button id="meNew">Neu</button></div></div></div>`;
 poi.querySelectorAll(".mlist button").forEach(b=>b.onclick=()=>pick(+b.dataset.i));
 document.getElementById("meNew").onclick=whereForm;
 const add=t=>{tmp={id:"tmp",kind:"v",typ:t,stars:0,name:"",note:"",x,y,ts:Date.now()};drawMarks();form(tmp,true)};document.getElementById("addFood").onclick=()=>add("essen");document.getElementById("addPlace").onclick=()=>add("ort")}
-function whereForm(){clear();poi.innerHTML=`<div class="pc"><div class="b"><span class="tag" style="background:#3fa7ff;color:#071a16">Wo bin ich?</span><h3 style="margin-top:10px">Standort einfügen</h3>
-<div class="mform"><input id="wIn" inputmode="text" autocomplete="off" placeholder="Link oder Koordinaten hier einfügen"><p id="wErr" class="warn" hidden></p><div class="rowb"><button class="ok" id="wGo">Anzeigen</button></div></div>
-<details class="more" open><summary>Genau: Kurzbefehl (einmal einrichten)</summary><ol class="steps"><li>App <b>Kurzbefehle</b> öffnen, oben rechts auf <b>+</b>.</li><li>Aktion <b>„Aktuellen Standort abrufen“</b> hinzufügen.</li><li>Aktion <b>„Text“</b> hinzufügen. Ins Textfeld tippen, über der Tastatur <b>„Aktueller Standort“</b> wählen, die Variable antippen und <b>„Breitengrad“</b> wählen. Dann ein Komma tippen und genauso <b>„Längengrad“</b> einfügen.</li><li>Aktion <b>„In Zwischenablage kopieren“</b> hinzufügen.</li><li>Oben den Namen <b>„Wo bin ich“</b> eingeben, dann über <b>Teilen</b> auf <b>„Zum Home-Bildschirm“</b>.</li></ol><p class="hint" style="margin-top:6px">Ab dann: Symbol antippen, zurück in den Guide, einsetzen. Kopiert wird etwas wie 9.7736, 100.0049, das ist dein genauer Punkt.</p></details>
-<details class="more"><summary>Ohne Kurzbefehl</summary><p style="margin-top:6px">Eine Adresse mit <b>„Moo“</b> kannst du auch einfügen, zum Beispiel aus Apple Karten. Dann zeigt der Guide deinen Ort ungefähr, also das Dorf, nicht die genaue Stelle.</p><p class="hint" style="margin-top:6px">Koordinaten wie 9.7736, 100.0049 oder ein Link mit Koordinaten funktionieren immer.</p></details></div></div>`;
+function whereForm(){clear();poi.innerHTML=`<div class="pc"><div class="b"><h3>Wo bin ich?</h3>
+<div class="mform"><input id="wIn" inputmode="text" autocomplete="off" placeholder="Standort einfügen"><p id="wErr" class="warn" hidden></p><div class="rowb"><button class="ok" id="wGo">Anzeigen</button></div></div>
+</div></div>`;
 const inp=document.getElementById("wIn"),er=document.getElementById("wErr");inp.oninput=()=>{er.hidden=true};
-const go=()=>{let ll=parseLL(inp.value),approx=null;if(!ll){const a=parseAddr(inp.value);if(a){ll=[a.lat,a.lon];approx=a}}if(!ll){er.textContent=inp.value.trim()?"In dem Text finde ich keine Koordinaten von Koh Phangan. Nimm am besten den Kurzbefehl unten, der kopiert genaue Koordinaten.":"Füge zuerst deinen Standort ein.";er.hidden=false;return}
-const [x,y]=toXY(ll[0],ll[1]);if(x<-20||y<-20||x>D.w+20||y>D.h+20){er.textContent="Der Standort liegt nicht auf Koh Phangan.";er.hidden=false;return}
+const go=()=>{let ll=parseLL(inp.value),approx=null;if(!ll){const a=parseAddr(inp.value);if(a){ll=[a.lat,a.lon];approx=a}}if(!ll){er.textContent=inp.value.trim()?"Kein Standort erkannt.":"Erst einfügen.";er.hidden=false;return}
+const [x,y]=toXY(ll[0],ll[1]);if(x<-20||y<-20||x>D.w+20||y>D.h+20){er.textContent="Nicht auf Koh Phangan.";er.hidden=false;return}
 ME={x,y,lat:ll[0],lon:ll[1],ts:Date.now(),approx:approx?approx.name+" (Moo "+approx.moo+")":null};try{sessionStorage.setItem("kp_me",JSON.stringify(ME))}catch(e){}showMe()};
 document.getElementById("wGo").onclick=go;inp.addEventListener("paste",()=>setTimeout(go,60));inp.addEventListener("keydown",e=>{if(e.key==="Enter")go()});setTimeout(()=>inp.focus(),60)}
 document.getElementById("goWhere").onclick=()=>{whereForm();window.scrollTo({top:0,behavior:"smooth"})};
