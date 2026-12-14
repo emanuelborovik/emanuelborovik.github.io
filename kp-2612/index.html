@@ -203,7 +203,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <span class="osm">&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Relief: Mapzen/AWS Terrain Tiles</span></div>
 <div class="mside">
 <div id="mf" hidden></div>
-<div id="poi"><div class="pc"><div class="b"><p class="hint">Tippe einen Punkt an.</p></div></div></div>
+<div id="poi"></div>
 </div>
 </div>
 </section>
@@ -450,6 +450,8 @@ h3{font-weight:600!important}
 .arrows button{background:var(--fill)!important;border:0!important;color:var(--blue)!important}
 .fz h3.z{font-size:17px!important;font-weight:600!important}.fz h3.z small{color:var(--mut)!important;font-weight:400!important}
 footer{color:var(--mut)!important;font-size:12px!important}
+#poi:empty{display:none!important;min-height:0!important}
+.mside:has(#poi:empty){display:none!important}
 .sgh{margin:16px 0 6px!important;font-size:13px;font-weight:600;color:var(--mut)!important;text-transform:uppercase;letter-spacing:.02em}
 .sg2{display:flex;flex-direction:column;background:var(--fill);border-radius:12px;overflow:hidden}
 .sg2 button{display:flex;gap:12px;align-items:center;text-align:left;min-height:56px;padding:8px 14px;border:0;background:transparent;color:var(--ink);width:100%;border-bottom:.5px solid var(--line)}
@@ -755,4 +757,5 @@ const x0=Math.min(ME.x,p.x),y0=Math.min(ME.y,p.y);fit({x:x0,y:y0,width:Math.abs(
 const dist=distKm(ME.x,ME.y,p.x,p.y);const rd=poi.querySelector(".ride");if(rd)rd.innerHTML=`<div><span>VON DIR</span><b>${fmtD(dist)}</b></div><div><span>FAHRZEIT ETWA</span><b>${estMin(dist)} Min.</b></div>`;
 const t=poi.querySelector(".t");if(t&&!poi.querySelector(".fromme")){const n=document.createElement("p");n.className="hint fromme";n.style.margin="-6px 0 8px";n.textContent="Luftlinie ab deinem Standort";t.after(n)}};
 const clear2=clear;clear=function(){clear2();route.style.strokeDasharray=""};
-}</script><script>{const V="20261214233847";const chk=()=>fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v&&j.v!==V){const u=new URL(location.href);if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString())}}}).catch(()=>{});chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});}</script></body></html>
+document.getElementById("zr").addEventListener("click",()=>{poi.innerHTML=""});
+}</script><script>{const V="20261214234134";const chk=()=>fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v&&j.v!==V){const u=new URL(location.href);if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString())}}}).catch(()=>{});chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});}</script></body></html>
