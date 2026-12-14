@@ -31,6 +31,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sec{padding-block:44px 8px}
 .shead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.lchips{display:flex;gap:8px;overflow-x:auto;padding:12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.lchips::-webkit-scrollbar{display:none}
+.lchips button{flex:0 0 auto;display:flex;align-items:center;gap:7px;height:36px;padding:0 13px 0 8px;border-radius:18px;border:0;background:#2c2c2e;color:rgba(235,235,245,.6);font:500 15px/1 -apple-system,system-ui,sans-serif;transition:background .2s,color .2s}
+.lchips button i{width:22px;height:22px;border-radius:11px;display:grid;place-items:center;opacity:.35;transition:opacity .2s}
+.lchips button i svg{width:14px;height:14px}
+.lchips button[aria-pressed=true]{background:#3a3a3c;color:#fff}
+.lchips button[aria-pressed=true] i{opacity:1}
 </style>
 </head>
 <body>
@@ -201,6 +208,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <button class="zr1" id="zr" aria-label="Ganze Insel zeigen">Insel</button>
 <div class="sbar"><span id="sbl">1 km</span><div id="sbar"></div></div>
 <span class="osm">&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Relief: Mapzen/AWS Terrain Tiles</span></div>
+<div class="lchips" id="lchips"></div>
 <div class="mside">
 <div id="mf" hidden></div>
 <div id="poi"></div>
@@ -693,8 +701,10 @@ const LAY0={gym:1,strand:1,aussicht:1,wasser:1,tempel:0,ort:0,essen:0,mine:1,nam
 let LAY={...LAY0};try{Object.assign(LAY,JSON.parse(localStorage.getItem("kp_layers")||"{}"))}catch(e){}
 const LROWS=()=>[["gym","Gym","#ff7ad9","gym",1],["strand","Strände","#ffd54a","strand",POI.filter(p=>p.cat==="strand").length],["aussicht","Aussicht","#ff5a3c","aussicht",POI.filter(p=>p.cat==="aussicht").length],["wasser","Wasserfälle","#5fd4e6","wasser",POI.filter(p=>p.cat==="wasser").length],["tempel","Tempel","#b98cff","tempel",POI.filter(p=>p.cat==="tempel").length],["ort","Orte","#f3efe4","ort",POI.filter(p=>p.cat==="ort").length],["essen","Essen","#ffb35c","essen",FM.length],["mine","Meine Orte","#c6f36b","check",MARKS.length],["names","Ortsnamen","#f3efe4","",0]];
 function applyLay(){MK.forEach((m,i)=>m.g.classList.toggle("off",!LAY[POI[i].cat]));FM.forEach(m=>m.g.classList.toggle("off",!LAY.essen));GM.style.display=LAY.mine?"":"none";PL.forEach(t=>t.style.visibility=LAY.names?"":"hidden");try{localStorage.setItem("kp_layers",JSON.stringify(LAY))}catch(e){}}
+function chipRender(){const el2=document.getElementById("lchips");if(!el2)return;el2.innerHTML=LROWS().filter(r=>r[0]!=="names"&&r[0]!=="ort").map(([k,n,c,ic])=>`<button data-k="${k}" aria-pressed="${!!LAY[k]}"><i style="background:${c}"><svg viewBox="0 0 24 24" fill="none" stroke="#071a16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ICO[ic]}</svg></i>${k==="gym"?"Gym":k==="mine"?"Meine":n}</button>`).join("");
+el2.querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=b.dataset.k;LAY[k]=LAY[k]?0:1;b.setAttribute("aria-pressed",!!LAY[k]);applyLay();if(!leg.hidden)legRender()})}
 function legRender(){document.getElementById("legl").innerHTML=LROWS().map(([k,n,c,ic,cnt])=>`<button class="lr" data-k="${k}" aria-pressed="${!!LAY[k]}"><i style="background:${c}">${ic?`<svg viewBox="0 0 24 24" fill="none" stroke="#071a16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ICO[ic]}</svg>`:`<b style="font-size:11px;color:#071a16">Aa</b>`}</i><span>${n}</span>${cnt?`<small>${cnt}</small>`:""}<em></em></button>`).join("");
-document.querySelectorAll("#legl .lr").forEach(b=>b.onclick=()=>{const k=b.dataset.k;LAY[k]=LAY[k]?0:1;b.setAttribute("aria-pressed",!!LAY[k]);applyLay()})}
+document.querySelectorAll("#legl .lr").forEach(b=>b.onclick=()=>{const k=b.dataset.k;LAY[k]=LAY[k]?0:1;b.setAttribute("aria-pressed",!!LAY[k]);applyLay();chipRender()})}
 const legB=document.getElementById("legb"),leg=document.getElementById("leg");
 const legOpen=o=>{leg.hidden=!o;legB.setAttribute("aria-expanded",o);if(o)legRender()};
 legB.onclick=()=>legOpen(leg.hidden);document.getElementById("legx").onclick=()=>legOpen(false);
@@ -703,7 +713,7 @@ document.getElementById("isob").addEventListener("click",()=>legOpen(false));
 document.getElementById("markb").addEventListener("click",()=>legOpen(false));
 const showRegion0=typeof showRegion==="function"?showRegion:null;
 document.getElementById("zr").addEventListener("click",()=>applyLay());
-applyLay();
+applyLay();chipRender();
 let ME=null;const GW=el("g",{},Z);
 const MOO={kp:{1:["Thong Sala",99.9994,9.7081],3:["Maduea Wan, an der Straße Thong Sala–Chaloklum",100.0062,9.7353],4:["bei Wat Phu Khao Noi",99.9932,9.7281],6:["Wok Tum",99.9835,9.7400],7:["zwischen Chaloklum und eurer Unterkunft",100.0061,9.7771],8:["Sri Thanu",99.9700,9.7520]},bt:{3:["Ban Tai",100.0230,9.7030],5:["Thong Nai Pan",100.0570,9.7720],6:["Haad Rin",100.0640,9.6775]}};
 const PLACEKW=[[/hin\s*kong/i,"Hin Kong",99.9780,9.7499],[/wok\s*tum|woktum|nai\s*wok/i,"Wok Tum",99.9819,9.7378],[/s(r)?i\s*thanu|srithanu/i,"Sri Thanu",99.9662,9.7558],[/ha+d\s*yao|had\s*yao/i,"Haad Yao",99.9673,9.7748],[/ha+d\s*salad/i,"Haad Salad",99.9728,9.7851],[/mae\s*ha+d/i,"Mae Haad",99.9822,9.7958],[/chalo(k|c)\s*lum|chaloklum/i,"Chaloklum",100.0070,9.7853],[/thong\s*nai\s*pan/i,"Thong Nai Pan",100.0546,9.7747],[/ha+d\s*rin|hadrin/i,"Haad Rin",100.0656,9.6756],[/ban\s*khai|baan\s*khai|baan\s*kai/i,"Ban Khai",100.0366,9.6994],[/thong\s*sala|thongsala/i,"Thong Sala",99.9864,9.7106],[/ban\s*tai|baan\s*tai/i,"Ban Tai",100.0192,9.7038],[/madua\s*wan|maduea\s*wan|madeua\s*wan/i,"Maduea Wan",100.0076,9.7387],[/nai\s*suan/i,"Nai Suan",100.0098,9.7265]];
@@ -773,4 +783,4 @@ const clear2=clear;clear=function(){clear2();route.style.strokeDasharray=""};
 document.getElementById("zr").addEventListener("click",()=>{poi.innerHTML=""});
 
 (()=>{try{const q=new URLSearchParams(location.search).get("ll");if(q){const ll=parseLL(q.replace(/\s/g,""))||parseLL(q);if(ll)setTimeout(()=>setME(ll[0],ll[1]),400)}}catch(e){}})();
-}</script><script>{const V="20261214235235";const chk=()=>fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v&&j.v!==V){const u=new URL(location.href);if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString())}}}).catch(()=>{});chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});}</script></body></html>
+}</script><script>{const V="20261215000251";const chk=()=>fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v&&j.v!==V){const u=new URL(location.href);if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString())}}}).catch(()=>{});chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});}</script></body></html>
