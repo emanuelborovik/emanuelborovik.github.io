@@ -11,6 +11,7 @@
 <meta name="theme-color" content="#071a16">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.webmanifest">
+<meta http-equiv="Cache-Control" content="no-cache">
 <title>Koh Phangan Inselguide</title>
 <meta name="claude:search" content="Moderner Inselguide für Koh Phangan in Thailand im dunklen Dschungel-Look mit großem Strandfoto. Antippbare Karte der sechs Regionen mit Stränden, Aussichtspunkten, Wasserfällen und zehn Tempeln mit Fotos, dazu wischbare Karussells, Ausflüge zu Nachbarinseln und Kacheln mit praktischen Infos zu Notruf, Full Moon Party, Roller, Fähren und Geld. Auch: Reiseführer, Travel Guide, Inselkarte.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -620,4 +621,4 @@ ME={x,y,lat:ll[0],lon:ll[1],ts:Date.now(),approx:approx?approx.name+" (Moo "+app
 document.getElementById("wGo").onclick=go;inp.addEventListener("paste",()=>setTimeout(go,60));inp.addEventListener("keydown",e=>{if(e.key==="Enter")go()});setTimeout(()=>inp.focus(),60)}
 document.getElementById("goWhere").onclick=()=>{whereForm();window.scrollTo({top:0,behavior:"smooth"})};
 try{const s=JSON.parse(sessionStorage.getItem("kp_me")||"null");if(s&&Date.now()-s.ts<3*36e5){ME=s;drawMe()}}catch(e){}
-}</script></body></html>
+}</script><script>{const V="20261214221455";const chk=()=>fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v&&j.v!==V){const u=new URL(location.href);if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString())}}}).catch(()=>{});chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});}</script></body></html>
