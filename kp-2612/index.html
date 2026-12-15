@@ -554,16 +554,18 @@ m.g.addEventListener("click",e=>{e.stopPropagation();showFood(zi)});m.g.addEvent
 const home=marker(D.start[0],D.start[1],"villa","#c6f36b");home.g.classList.add("home");home.lab.textContent="Unterkunft";home.g.style.pointerEvents="none";
 const scoot=el("g",{class:"scoot",display:"none"},Z);const sc=el("circle",{fill:"#c6f36b",stroke:"#071a16"},scoot);const si=ico("scooter",scoot);
 let k=1,tr=d3.zoomIdentity;
+const PXF=()=>{const w=svg.getBoundingClientRect().width;return w>0?w/D.w:0.68};
+const FS=px=>px/(k*PXF());const LS=()=>k<3?12:k<8?13:14;
 function place(m,big){const r=(big?13:10)/Math.pow(k,.8);if(m.shape==="sq"){m.b.setAttribute("x",m.x-r);m.b.setAttribute("y",m.y-r);m.b.setAttribute("width",2*r);m.b.setAttribute("height",2*r);m.b.setAttribute("rx",r*.35)}else m.b.setAttribute("r",r);
 m.b.setAttribute("stroke-width",(big?2.6:1.8)/k);m.hit.setAttribute("r",Math.max(r,16/k));const s=r*1.25/24;m.i.setAttribute("transform",`translate(${m.x-12*s},${m.y-12*s}) scale(${s})`);m.i.setAttribute("stroke-width",2.2);
-m.lab.setAttribute("x",m.x+r+3/k);m.lab.setAttribute("y",m.y+4/k);m.lab.setAttribute("font-size",11/k);m.lab.setAttribute("stroke-width",3/k)}
+m.lab.setAttribute("x",m.x+r+FS(4));m.lab.setAttribute("y",m.y+FS(LS()*.36));m.lab.setAttribute("font-size",FS(LS()));m.lab.setAttribute("stroke-width",FS(3.4))}
 let sty=function(){const show=k>=2.4;
 MK.forEach((m,i)=>{const on=m.g.classList.contains("on"),me=POI[i].cat==="gym";place(m,on||me);m.lab.style.display=(show||on||me)?"":"none"});
 FM.forEach(m=>{const on=m.g.classList.contains("on");place(m,on);m.lab.style.display=(show||on)?"":"none"});
 place(home,true);home.lab.style.display="";
-PL.forEach(t=>{t.setAttribute("font-size",11.5/Math.pow(k,.85));t.setAttribute("stroke-width",3.2/k);t.style.display=k>=3.2?"none":""});
+PL.forEach(t=>{t.setAttribute("font-size",FS(12.5));t.setAttribute("stroke-width",FS(3.6));t.style.display=k>=3.2?"none":""});
 const ps=7/Math.pow(k,.8);pkT.setAttribute("d",`M${D.peak[0]},${D.peak[1]-ps}L${D.peak[0]+ps},${D.peak[1]+ps*.7}L${D.peak[0]-ps},${D.peak[1]+ps*.7}Z`);pkT.setAttribute("stroke-width",1.4/k);
-pkL.setAttribute("y",D.peak[1]+ps*.7+12/k);pkL.setAttribute("font-size",10.5/k);pkL.setAttribute("stroke-width",3/k);
+pkL.setAttribute("y",D.peak[1]+ps*.7+FS(14));pkL.setAttribute("font-size",FS(12));pkL.setAttribute("stroke-width",FS(3.4));
 BLD.style.opacity=k<1.6?0:Math.min(.6,(k-1.6)*.4);REL.style.opacity=k<6?1:Math.max(.4,1-(k-6)/10);
 const rw=k<4?1:Math.min(3,1+(k-4)/5);RD.style.setProperty("--rw",rw);ISO.style.setProperty("--rw",rw);
 try{drawMarks()}catch(e){}
@@ -670,7 +672,7 @@ const sel=selMark&&selMark.id===mk.id;const g=el("g",{class:"mrk"+(sel?" sel":""
 const r=(mk.poi?6:9)/Math.pow(k,.8)*(sel?1.3:1);const c=MKC[mk.kind][1];
 if(!mk.poi){el("path",{d:`M${x},${y}L${x-r*.7},${y-r*1.3}A${r},${r} 0 1 1 ${x+r*.7},${y-r*1.3}Z`,fill:c,class:"pin","stroke-width":1.6/k},g)}else el("circle",{cx:x,cy:y,r,fill:c,class:"pin","stroke-width":1.4/k},g);
 const cy=mk.poi?y:y-r*1.9;const s=r*1.3/24;const ig=el("g",{fill:"none",stroke:"#071a16","stroke-width":2.6,"stroke-linecap":"round","stroke-linejoin":"round",transform:`translate(${x-12*s},${cy-12*s}) scale(${s})`},g);ig.innerHTML=ICO[mk.typ==="essen"?"essen":MKC[mk.kind][2]];
-if(!mk.poi&&(k>=2||sel||mk===tmp)){const t=el("text",{x:x+r+3/k,y:cy+4/k,"font-size":11/k,"stroke-width":3/k},g);t.textContent=mk.name||"Neuer Ort"}
+if(!mk.poi&&(k>=2||sel||mk===tmp)){const t=el("text",{x:x+r+FS(4),y:cy+FS(LS()*.36),"font-size":FS(LS()),"stroke-width":FS(3.4)},g);t.textContent=mk.name||"Neuer Ort"}
 if(mk!==tmp)g.addEventListener("click",e=>{e.stopPropagation();if(mk.poi){pick(POI.findIndex(p=>p.id===mk.poi))}else showMark(mk.id)})});};
 const markB=document.getElementById("markb"),mhint=document.getElementById("mhint");
 function setMode(on){markMode=on;markB.setAttribute("aria-pressed",on);mhint.hidden=!on;svg.style.cursor=on?"crosshair":""}
@@ -724,6 +726,7 @@ document.getElementById("markb").addEventListener("click",()=>legOpen(false));
 const showRegion0=typeof showRegion==="function"?showRegion:null;
 document.getElementById("zr").addEventListener("click",()=>applyLay());
 applyLay();chipRender();
+addEventListener("resize",()=>sty());
 let ME=null;const GW=el("g",{},Z);
 const MOO={kp:{1:["Thong Sala",99.9994,9.7081],3:["Maduea Wan, an der Straße Thong Sala–Chaloklum",100.0062,9.7353],4:["bei Wat Phu Khao Noi",99.9932,9.7281],6:["Wok Tum",99.9835,9.7400],7:["zwischen Chaloklum und eurer Unterkunft",100.0061,9.7771],8:["Sri Thanu",99.9700,9.7520]},bt:{3:["Ban Tai",100.0230,9.7030],5:["Thong Nai Pan",100.0570,9.7720],6:["Haad Rin",100.0640,9.6775]}};
 const PLACEKW=[[/hin\s*kong/i,"Hin Kong",99.9780,9.7499],[/wok\s*tum|woktum|nai\s*wok/i,"Wok Tum",99.9819,9.7378],[/s(r)?i\s*thanu|srithanu/i,"Sri Thanu",99.9662,9.7558],[/ha+d\s*yao|had\s*yao/i,"Haad Yao",99.9673,9.7748],[/ha+d\s*salad/i,"Haad Salad",99.9728,9.7851],[/mae\s*ha+d/i,"Mae Haad",99.9822,9.7958],[/chalo(k|c)\s*lum|chaloklum/i,"Chaloklum",100.0070,9.7853],[/thong\s*nai\s*pan/i,"Thong Nai Pan",100.0546,9.7747],[/ha+d\s*rin|hadrin/i,"Haad Rin",100.0656,9.6756],[/ban\s*khai|baan\s*khai|baan\s*kai/i,"Ban Khai",100.0366,9.6994],[/thong\s*sala|thongsala/i,"Thong Sala",99.9864,9.7106],[/ban\s*tai|baan\s*tai/i,"Ban Tai",100.0192,9.7038],[/madua\s*wan|maduea\s*wan|madeua\s*wan/i,"Maduea Wan",100.0076,9.7387],[/nai\s*suan/i,"Nai Suan",100.0098,9.7265]];
@@ -735,7 +738,7 @@ function parseLL(s){s=String(s||"").replace(/,(?=\d{3,}\b)/g,".");const nums=(s.
 for(let i=0;i<nums.length-1;i++){const a=nums[i],b=nums[i+1];if(a>9.4&&a<10.1&&b>99.7&&b<100.4)return[a,b];if(b>9.4&&b<10.1&&a>99.7&&a<100.4)return[b,a]}
 const dms=[...s.matchAll(/(\d{1,3})°\s*(\d{1,2})['’′]\s*([\d.]+)?["”″]?\s*([NSEO])/gi)].map(m=>(+m[1]+ +m[2]/60+(+m[3]||0)/3600));if(dms.length>=2&&dms[0]>9.4&&dms[0]<10.1)return[dms[0],dms[1]];return null}
 const toXY=(lat,lon)=>[(lon-99.95)*4000*KC,(9.81-lat)*4000];
-function drawMe(){GW.innerHTML="";if(!ME)return;const r=8/Math.pow(k,.8);if(ME.acc&&!ME.approx)el("circle",{cx:ME.x,cy:ME.y,r:Math.max(ME.acc/27.8,1),fill:"#3fa7ff",opacity:.12},GW);if(ME.approx)el("circle",{cx:ME.x,cy:ME.y,r:22,fill:"#3fa7ff",opacity:.18,stroke:"#3fa7ff","stroke-width":1.5/k,"stroke-dasharray":`${4/k} ${3/k}`},GW);el("circle",{cx:ME.x,cy:ME.y,r:r*2.4,fill:"#3fa7ff",opacity:.25},GW);el("circle",{cx:ME.x,cy:ME.y,r,fill:"#3fa7ff",stroke:"#fff","stroke-width":2.5/k},GW);const t=el("text",{x:ME.x+r*1.6,y:ME.y+4/k,"font-size":12/k,"stroke-width":3/k,class:"ml"},GW);t.textContent=ME.approx?"Ungefähr hier":"Du bist hier"}
+function drawMe(){GW.innerHTML="";if(!ME)return;const r=8/Math.pow(k,.8);if(ME.acc&&!ME.approx)el("circle",{cx:ME.x,cy:ME.y,r:Math.max(ME.acc/27.8,1),fill:"#3fa7ff",opacity:.12},GW);if(ME.approx)el("circle",{cx:ME.x,cy:ME.y,r:22,fill:"#3fa7ff",opacity:.18,stroke:"#3fa7ff","stroke-width":1.5/k,"stroke-dasharray":`${4/k} ${3/k}`},GW);el("circle",{cx:ME.x,cy:ME.y,r:r*2.4,fill:"#3fa7ff",opacity:.25},GW);el("circle",{cx:ME.x,cy:ME.y,r,fill:"#3fa7ff",stroke:"#fff","stroke-width":2.5/k},GW);const t=el("text",{x:ME.x+r*1.6,y:ME.y+FS(4.5),"font-size":FS(13),"stroke-width":FS(3.4),class:"ml"},GW);t.textContent=ME.approx?"Ungefähr hier":"Du bist hier"}
 
 const drawMarks0=drawMarks;drawMarks=function(){drawMarks0();drawMe()};
 function distKm(x1,y1,x2,y2){return Math.hypot(x1-x2,y1-y2)*27.8/1000}
@@ -793,4 +796,4 @@ const clear2=clear;clear=function(){clear2();route.style.strokeDasharray=""};
 document.getElementById("zr").addEventListener("click",()=>{poi.innerHTML=""});
 
 (()=>{try{const q=new URLSearchParams(location.search).get("ll");if(q){const ll=parseLL(q.replace(/\s/g,""))||parseLL(q);if(ll)setTimeout(()=>setME(ll[0],ll[1]),400)}}catch(e){}})();
-}</script><script>{const V="20261215000730";const chk=()=>fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v&&j.v!==V){const u=new URL(location.href);if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString())}}}).catch(()=>{});chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});}</script></body></html>
+}</script><script>{const V="20261215131801";const chk=()=>fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v&&j.v!==V){const u=new URL(location.href);if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString())}}}).catch(()=>{});chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});}</script></body></html>
