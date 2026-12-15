@@ -13,7 +13,9 @@ Dieser Ordner enthält den Quellcode. GitHub Pages veröffentlicht ihn nicht, we
 4. Testen mit Playwright, am besten mit WebKit (gleiche Technik wie Safari auf dem iPhone), Ansicht 393×852.
    - Für eigene Fotos (IndexedDB) über `python3 -m http.server` testen, nicht über `file://`.
    - d3 lokal einbinden, falls das CDN nicht erreichbar ist.
-5. Neue Bilder als `.webp` nach `kp-2612/img/` legen und Urheber und Lizenz in `CR` in `js/parts_head.js` eintragen. Quelle: nur Wikimedia Commons mit freier Lizenz.
+5. Es gibt zusätzlich ein Claude-Artefakt „Koh Phangan Inselguide“ (Slug `f85dee33-16ad-46a5-887a-3e8d5e77fdfa`). Emanuel öffnet oft dieses, und es aktualisiert sich nicht über GitHub.
+   - Jede Änderung auch dort einspielen, mit `edit_version` und gezielten Ersetzungen. Es entspricht `build/index.html` ohne `make_gh.py`, kann aber private Namen enthalten, deshalb nicht komplett überschreiben.
+6. Neue Bilder als `.webp` nach `kp-2612/img/` legen und Urheber und Lizenz in `CR` in `js/parts_head.js` eintragen. Quelle: nur Wikimedia Commons mit freier Lizenz.
 
 ## Aufbau
 
