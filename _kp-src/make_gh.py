@@ -16,7 +16,7 @@ s=s.replace('<meta name="viewport" content="width=device-width,initial-scale=1">
 s=s.replace('.top{padding:14px 18px 10px;','.top{padding:calc(14px + env(safe-area-inset-top)) 18px 10px;')
 import time
 ver=time.strftime('%Y%m%d%H%M%S')
-upd='''<script>{const V="'''+ver+'''";const chk=()=>fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v&&j.v!==V){const u=new URL(location.href);if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString())}}}).catch(()=>{});chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});}</script>'''
+upd='''<script>{const V="'''+ver+'''";let busy=0;const chk=()=>{if(busy)return;busy=1;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(!j.v||j.v===V)return;const u=new URL(location.href);const k="kp_upd_"+j.v;if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString())}else if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,1);u.searchParams.set("r",Date.now());location.replace(u.toString())}}).catch(()=>{}).finally(()=>{busy=0})};chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});addEventListener("pageshow",chk);addEventListener("focus",chk);setInterval(()=>{if(!document.hidden)chk()},300000);}</script>'''
 s=s.replace('</body></html>',upd+'</body></html>')
 open(os.path.join(R,'../kp-2612/version.json'),'w').write('{"v":"'+ver+'"}')
 assert 'Montara' not in s
