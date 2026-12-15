@@ -20,7 +20,7 @@ const PL=D.places.map(([n,x,y])=>{if(n==="Chaloklum")y-=12;const t=el("text",{x,
 const pk=el("g",{class:"peak"},Z);const pkT=el("path",{fill:"#f3efe4",stroke:"#071a16"},pk);const pkL=el("text",{x:D.peak[0],y:D.peak[1],"text-anchor":"middle",class:"pkl"},pk);pkL.textContent="Khao Ra · 630 m";
 const ico=(k,g)=>{const w=el("g",{class:"ic"},g);w.innerHTML=ICO[k];return w};
 function marker(x,y,k,fill,shape){const g=el("g",{class:"mk",tabindex:0,role:"button"},Z);const hit=el("circle",{cx:x,cy:y,fill:"transparent"},g);
-const b=shape==="sq"?el("rect",{fill,class:"d"},g):el("circle",{cx:x,cy:y,fill,class:"d"},g);const i=ico(k,g);const lab=el("text",{x,y,class:"ml"},g);return{g,hit,b,i,lab,x,y,shape}}
+const sh=shape==="sq"?el("rect",{class:"sh"},g):el("circle",{cx:x,class:"sh"},g);const b=shape==="sq"?el("rect",{fill,class:"d"},g):el("circle",{cx:x,cy:y,fill,class:"d"},g);const i=ico(k,g);const lab=el("text",{x,y,class:"ml"},g);return{g,hit,sh,b,i,lab,x,y,shape}}
 const MK=POI.map((p,i)=>{const m=marker(p.x,p.y,p.cat,CAT[p.cat][1]);m.lab.textContent=p.cat==="gym"?"Gym":p.n;if(p.cat==="gym")m.g.classList.add("me");m.g.setAttribute("aria-label",p.n);
 m.g.addEventListener("click",e=>{e.stopPropagation();pick(i)});m.g.addEventListener("keydown",e=>{if(e.key==="Enter")pick(i)});return m});
 const FM=FZ.map(([z,key,sub,L],zi)=>{const r=RT[key];const m=marker(r.x,r.y,"essen","#ffb35c","sq");m.lab.textContent=`${z} · ${L.length}`;m.g.classList.add("fm");m.g.setAttribute("aria-label","Essen in "+z);m.r=r;
@@ -31,8 +31,10 @@ let k=1,tr=d3.zoomIdentity;
 const PXF=()=>{const w=svg.getBoundingClientRect().width;return w>0?w/D.w:0.68};
 const FS=px=>px/(k*PXF());
 const LBL=(t,X,Y,px,sw)=>{const f=PXF();t.setAttribute("x",0);t.setAttribute("y",0);t.setAttribute("font-size",(px/f).toFixed(2));t.setAttribute("stroke-width",((sw||3.4)/f).toFixed(2));t.setAttribute("text-rendering","geometricPrecision");t.setAttribute("transform",`translate(${X},${Y}) scale(${1/k})`)};const LS=()=>k<3?12:k<8?13:14;
-function place(m,big){const r=(big?13:10)/Math.pow(k,.8);if(m.shape==="sq"){m.b.setAttribute("x",m.x-r);m.b.setAttribute("y",m.y-r);m.b.setAttribute("width",2*r);m.b.setAttribute("height",2*r);m.b.setAttribute("rx",r*.35)}else m.b.setAttribute("r",r);
-m.b.setAttribute("stroke-width",(big?2.4:1.6)/k);m.hit.setAttribute("r",Math.max(r,16/k));const s=r*1.42/24;m.i.setAttribute("transform",`translate(${m.x-12*s},${m.y-12*s}) scale(${s})`);m.i.setAttribute("stroke-width",2.3);
+function place(m,big){const full=big||k>=2.4;const r=(big?12.5:full?10:5)/Math.pow(k,.8);const o=(full?1.6:.9)/k,e=(full?1.2:.6)/k;
+const geo=(n,R,dy)=>{if(m.shape==="sq"){n.setAttribute("x",m.x-R);n.setAttribute("y",m.y-R+dy);n.setAttribute("width",2*R);n.setAttribute("height",2*R);n.setAttribute("rx",R*.38)}else{n.setAttribute("cy",m.y+dy);n.setAttribute("r",R)}};
+geo(m.b,r,0);geo(m.sh,r+e,o);
+m.b.setAttribute("stroke-width",(big?2:full?1.4:1)/k);m.hit.setAttribute("r",Math.max(r,16/k));m.i.style.display=full?"":"none";const s=r*1.38/24;m.i.setAttribute("transform",`translate(${m.x-12*s},${m.y-12*s}) scale(${s})`);m.i.setAttribute("stroke-width",2.1);
 LBL(m.lab,m.x+r+FS(4),m.y+FS(LS()*.36),LS())}
 let sty=function(){const show=k>=2.4;
 MK.forEach((m,i)=>{const on=m.g.classList.contains("on"),me=POI[i].cat==="gym";place(m,on||me);m.lab.style.display=(show||on||me)?"":"none"});
