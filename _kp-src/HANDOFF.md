@@ -32,6 +32,7 @@ Dieser Ordner enthält den Quellcode. GitHub Pages veröffentlicht ihn nicht, we
   - `parts_where.js`: „Standort“ über GPS (`navigator.geolocation`) mit Ersatz durch Einfügen von Koordinaten oder Adresse (`parseAddr`, Tabelle `MOO` für die Dörfer), dazu die Vorschläge `sugg()`.
   - `parts_tap.js`: Antippen der Karte zeigt eine rote Nadel, den Straßenweg über `routeG()` (Dijkstra auf `GR`) und Vorschläge in der Nähe.
   - `parts_photos.js`: Fotos groß oben in der Spot-Karte und „Deine Fotos“. Eigene Fotos liegen nur auf dem iPhone, in IndexedDB `kp_photos` als ArrayBuffer.
+  - `parts_live.js`: Live-Standort. Knopf unten rechts auf der Karte, die Karte folgt, Richtungskegel (Kompass oder GPS-Kurs). Bei einem gewählten Ziel: Straßenroute ab Standort, Leiste mit Restweg und Zeit, „Los“ startet das Mitfahren. Wake Lock hält den Bildschirm an.
 - `osm/`: Kartendaten aus OpenStreetMap.
   - `build.py` liest `osm.pkl` und `poi.json`. Daraus erzeugt es `mapdata.json` (Küste, Straßen, Routen ab der Unterkunft, POIs) und `graph.json` (Straßennetz für das Routing in der App).
   - Nach Änderungen an `poi.json` im Ordner `osm/` `python3 build.py` ausführen, danach `build.sh`.
