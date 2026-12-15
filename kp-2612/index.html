@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Phangan">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2f7"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+<meta name="theme-color" content="#000000">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta http-equiv="Cache-Control" content="no-cache">
@@ -367,7 +367,7 @@ footer{padding:40px 18px 48px;color:var(--mut);font-size:13px;text-align:center;
 </div>
 </div></details>
 </div></details>
-<style>:root{color-scheme:light dark;--disp:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",system-ui,sans-serif;--bg:#f2f2f7;--bg2:#ffffff;--card:#ffffff;--ink:#000000;--mut:#8a8a8e;--line:rgba(60,60,67,.18);--fill:rgba(120,120,128,.12);--fill2:rgba(120,120,128,.2);--blue:#007aff;--green:#34c759;--orange:#ff9500;--mat:rgba(255,255,255,.78)}
+<style>:root{color-scheme:dark;--disp:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",system-ui,sans-serif;--bg:#f2f2f7;--bg2:#ffffff;--card:#ffffff;--ink:#000000;--mut:#8a8a8e;--line:rgba(60,60,67,.18);--fill:rgba(120,120,128,.12);--fill2:rgba(120,120,128,.2);--blue:#007aff;--green:#34c759;--orange:#ff9500;--mat:rgba(255,255,255,.78)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000000;--bg2:#1c1c1e;--card:#1c1c1e;--ink:#ffffff;--mut:#8d8d93;--line:rgba(84,84,88,.6);--fill:rgba(118,118,128,.24);--fill2:rgba(118,118,128,.32);--blue:#0a84ff;--green:#30d158;--orange:#ff9f0a;--mat:rgba(30,30,32,.72)}}
 :root[data-theme=dark]{--bg:#000000;--bg2:#1c1c1e;--card:#1c1c1e;--ink:#ffffff;--mut:#8d8d93;--line:rgba(84,84,88,.6);--fill:rgba(118,118,128,.24);--fill2:rgba(118,118,128,.32);--blue:#0a84ff;--green:#30d158;--orange:#ff9f0a;--mat:rgba(30,30,32,.72)}
 body{font:17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif!important;background:var(--bg)!important;color:var(--ink)!important;letter-spacing:-.01em}
@@ -929,4 +929,4 @@ const pickP=pick;pick=function(i){pickP(i);const p=POI[i];const b=poi.querySelec
 const mi=b.querySelector(".mimg");if(mi){const h=document.createElement("img");h.className="hero";h.alt="";h.src=mi.src;b.prepend(h);mi.remove();const cr=b.querySelector(".more small.cr");if(cr){const c2=cr.cloneNode(true);c2.classList.add("herocr");h.after(c2)}}
 photoStrip("poi:"+p.id,b,b)};
 const showMarkP=showMark;showMark=function(id,just){showMarkP(id,just);const b=poi.querySelector(".pc .b");if(b)photoStrip("mark:"+id,b,b)};
-}</script><script>{const V="20261215124215";let busy=0;const chk=()=>{if(busy)return;busy=1;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(!j.v||j.v===V)return;const u=new URL(location.href);const k="kp_upd_"+j.v;if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString())}else if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,1);u.searchParams.set("r",Date.now());location.replace(u.toString())}}).catch(()=>{}).finally(()=>{busy=0})};chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});addEventListener("pageshow",chk);addEventListener("focus",chk);setInterval(()=>{if(!document.hidden)chk()},300000);}</script></body></html>
+}</script><script>{const V="20261215124456";let busy=0;const chk=()=>{if(busy)return;busy=1;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(!j.v||j.v===V)return;const u=new URL(location.href);const k="kp_upd_"+j.v;if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString())}else if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,1);u.searchParams.set("r",Date.now());location.replace(u.toString())}}).catch(()=>{}).finally(()=>{busy=0})};chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});addEventListener("pageshow",chk);addEventListener("focus",chk);setInterval(()=>{if(!document.hidden)chk()},300000);}</script></body></html>
