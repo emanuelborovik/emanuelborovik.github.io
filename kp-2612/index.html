@@ -102,7 +102,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #map .mk .d{stroke:#071a16}
 #map .mk.on .d{stroke:#fff}
 #map .mk .ic{fill:none;stroke:#071a16;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-#map .mk.off{opacity:.12;pointer-events:none}
+#map .mk.off{display:none}
 #map .ml{font-weight:800;fill:#fff;paint-order:stroke;stroke:#071a16;stroke-linejoin:round;pointer-events:none}
 #map .home .d{stroke:#071a16}
 #map .scoot .ic{fill:none;stroke:#071a16;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -478,6 +478,12 @@ footer{color:var(--mut)!important;font-size:12px!important}
 .sg2 i{flex:none;width:12px;height:12px;border-radius:50%}
 .sg2 b{display:block;font-weight:500;font-size:17px}.sg2 small{color:var(--mut);font-size:14px}
 .mhint{background:var(--blue)!important;color:#fff!important;font-weight:600!important}
+#map text.dc{opacity:0}
+.lchips button{background:var(--fill)!important;color:var(--mut)!important}
+.lchips button[aria-pressed=true]{background:var(--fill2)!important;color:var(--ink)!important}
+.acts5 button,.acts5 .sunb{background:var(--fill)!important;color:var(--ink)!important}
+.acts5 .wherebtn{background:var(--blue)!important;color:#fff!important}
+.acts5 .sunb span{color:var(--ink)!important}
 </style>
 <footer>Fahrzeiten, Preise und Termine sind Richtwerte, Stand Dezember 2026. Frag vor Ort kurz nach. Fotos von Wikimedia Commons, Urheber und Lizenz stehen jeweils am Bild.</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -727,6 +733,22 @@ const showRegion0=typeof showRegion==="function"?showRegion:null;
 document.getElementById("zr").addEventListener("click",()=>applyLay());
 applyLay();chipRender();
 addEventListener("resize",()=>sty());
+let dcQ=0;
+function declutter(){dcQ=0;const L=[];
+GW.querySelectorAll("text").forEach(t=>L.push(t));
+L.push(home.lab);MK.forEach((m,i)=>{if(POI[i].cat==="gym")L.push(m.lab)});
+MK.forEach(m=>{if(m.g.classList.contains("on"))L.push(m.lab)});FM.forEach(m=>{if(m.g.classList.contains("on"))L.push(m.lab)});
+GM.querySelectorAll("text").forEach(t=>L.push(t));
+MK.forEach(m=>L.push(m.lab));FM.forEach(m=>L.push(m.lab));L.push(pkL);PL.forEach(t=>L.push(t));
+const seen=new Set(),placed=[],box=svg.getBoundingClientRect();
+for(const t of L){if(seen.has(t))continue;seen.add(t);t.classList.remove("dc");
+if(t.style.display==="none"||t.style.visibility==="hidden"||!t.isConnected||t.closest(".off")||!t.textContent)continue;
+const r=t.getBoundingClientRect();if(!r.width||r.right<box.left||r.left>box.right||r.bottom<box.top||r.top>box.bottom)continue;
+const p=2;if(placed.some(q=>r.left<q.right+p&&r.right>q.left-p&&r.top<q.bottom+p&&r.bottom>q.top-p)){t.classList.add("dc");continue}
+placed.push(r)}}
+const sty1=sty;sty=function(){sty1();if(!dcQ)dcQ=requestAnimationFrame(declutter)};
+const applyLay1=applyLay;applyLay=function(){applyLay1();if(!dcQ)dcQ=requestAnimationFrame(declutter)};
+sty();
 let ME=null;const GW=el("g",{},Z);
 const MOO={kp:{1:["Thong Sala",99.9994,9.7081],3:["Maduea Wan, an der Straße Thong Sala–Chaloklum",100.0062,9.7353],4:["bei Wat Phu Khao Noi",99.9932,9.7281],6:["Wok Tum",99.9835,9.7400],7:["zwischen Chaloklum und eurer Unterkunft",100.0061,9.7771],8:["Sri Thanu",99.9700,9.7520]},bt:{3:["Ban Tai",100.0230,9.7030],5:["Thong Nai Pan",100.0570,9.7720],6:["Haad Rin",100.0640,9.6775]}};
 const PLACEKW=[[/hin\s*kong/i,"Hin Kong",99.9780,9.7499],[/wok\s*tum|woktum|nai\s*wok/i,"Wok Tum",99.9819,9.7378],[/s(r)?i\s*thanu|srithanu/i,"Sri Thanu",99.9662,9.7558],[/ha+d\s*yao|had\s*yao/i,"Haad Yao",99.9673,9.7748],[/ha+d\s*salad/i,"Haad Salad",99.9728,9.7851],[/mae\s*ha+d/i,"Mae Haad",99.9822,9.7958],[/chalo(k|c)\s*lum|chaloklum/i,"Chaloklum",100.0070,9.7853],[/thong\s*nai\s*pan/i,"Thong Nai Pan",100.0546,9.7747],[/ha+d\s*rin|hadrin/i,"Haad Rin",100.0656,9.6756],[/ban\s*khai|baan\s*khai|baan\s*kai/i,"Ban Khai",100.0366,9.6994],[/thong\s*sala|thongsala/i,"Thong Sala",99.9864,9.7106],[/ban\s*tai|baan\s*tai/i,"Ban Tai",100.0192,9.7038],[/madua\s*wan|maduea\s*wan|madeua\s*wan/i,"Maduea Wan",100.0076,9.7387],[/nai\s*suan/i,"Nai Suan",100.0098,9.7265]];
@@ -796,4 +818,5 @@ const clear2=clear;clear=function(){clear2();route.style.strokeDasharray=""};
 document.getElementById("zr").addEventListener("click",()=>{poi.innerHTML=""});
 
 (()=>{try{const q=new URLSearchParams(location.search).get("ll");if(q){const ll=parseLL(q.replace(/\s/g,""))||parseLL(q);if(ll)setTimeout(()=>setME(ll[0],ll[1]),400)}}catch(e){}})();
-}</script><script>{const V="20261215131801";const chk=()=>fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v&&j.v!==V){const u=new URL(location.href);if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString())}}}).catch(()=>{});chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});}</script></body></html>
+const dm2=drawMarks;drawMarks=function(){dm2();if(!dcQ)dcQ=requestAnimationFrame(declutter)};
+}</script><script>{const V="20261215132149";const chk=()=>fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.v&&j.v!==V){const u=new URL(location.href);if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString())}}}).catch(()=>{});chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});}</script></body></html>
