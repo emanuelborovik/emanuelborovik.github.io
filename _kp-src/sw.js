@@ -15,6 +15,7 @@ e.respondWith((async()=>{const c=await caches.open(C);
 const timer=new Promise(res=>setTimeout(res,6000,null));
 try{const x=await Promise.race([net,timer]);if(x)return x}catch(err){}
 const hit=await c.match(PAGE);if(hit)return hit;return net})());return}
-const own=u.origin===location.origin&&(/\/img\/[^/]+\.webp$/.test(u.pathname)||/icon\.png$/.test(u.pathname));
+const font=u.host==="fonts.googleapis.com"||u.host==="fonts.gstatic.com";
+const own=font||u.origin===location.origin&&(/\/img\/[^/]+\.webp$/.test(u.pathname)||/icon\.png$/.test(u.pathname));
 if(own||r.url===D3){e.respondWith(caches.open(C).then(async c=>{const hit=await c.match(r.url===D3?D3:r,{ignoreSearch:true});if(hit)return hit;
 const x=await fetch(r);if(x.ok||x.type==="opaque")c.put(r.url===D3?D3:r,x.clone());return x}))}});

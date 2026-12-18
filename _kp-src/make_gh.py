@@ -8,7 +8,7 @@ head_add='''<meta name="robots" content="noindex,nofollow">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Phangan">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#05242a">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta http-equiv="Cache-Control" content="no-cache">'''

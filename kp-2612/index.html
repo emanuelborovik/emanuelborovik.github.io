@@ -8,10 +8,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Phangan">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#05242a">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta http-equiv="Cache-Control" content="no-cache">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>Koh Phangan Inselguide</title>
 <meta name="claude:search" content="Minimalistischer Inselguide für Koh Phangan in Thailand im Apple-Stil, hell oder dunkel. Antippbare Karte der sechs Regionen mit Stränden, Aussichtspunkten, Wasserfällen und zehn Tempeln mit Fotos, dazu wischbare Karussells, Ausflüge zu Nachbarinseln und Kacheln mit praktischen Infos zu Notruf, Full Moon Party, Roller, Fähren und Geld. Auch: Reiseführer, Travel Guide, Inselkarte.">
 
@@ -555,6 +556,52 @@ footer{color:var(--mut)!important;font-size:12px!important}
 .mtl{bottom:10px;pointer-events:none}
 .mtl>*{pointer-events:auto}
 .mtl .leg{max-height:none;min-height:0;flex:0 1 auto;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+/* ===== Design „Lagune“ (Dez. 2026): tiefes Meeresblau, Sandweiß, Türkis, Sonnenuntergangs-Koralle ===== */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#05242a;--bg2:#0b333a;--card:#0b333a;--ink:#f6efe1;--mut:#93b8b6;--line:rgba(246,239,225,.11);--fill:rgba(246,239,225,.07);--fill2:rgba(246,239,225,.13);--blue:#3ad6c4;--sea:#3ad6c4;--coral:#ff7a59;--sun:#ffc45c;--onc:#1f0d06;--mat:rgba(5,36,42,.78);--disp:Outfit,-apple-system,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#05242a;--bg2:#0b333a;--card:#0b333a;--ink:#f6efe1;--mut:#93b8b6;--line:rgba(246,239,225,.11);--fill:rgba(246,239,225,.07);--fill2:rgba(246,239,225,.13);--blue:#3ad6c4;--mat:rgba(5,36,42,.78)}}
+html{background:#05242a}
+body{background:radial-gradient(120% 60% at 50% -10%,#0d4a52 0%,#05242a 55%) no-repeat,#05242a!important;font-family:Outfit,-apple-system,system-ui,sans-serif!important;font-size:16.5px!important}
+h1,h2,h3,.top h1,.acc>summary .st,.pc h3,.bt .v{font-family:Outfit,-apple-system,system-ui,sans-serif!important}
+.top{border-bottom:0!important;padding-top:calc(18px + env(safe-area-inset-top))!important;padding-bottom:14px!important}
+.top h1{font-size:38px!important;font-weight:800!important;letter-spacing:-.03em!important;line-height:1.05!important;color:var(--ink)}
+.wxb{background:rgba(246,239,225,.1)!important;font-family:Outfit,system-ui,sans-serif!important;font-weight:600!important;border:1px solid rgba(246,239,225,.14)!important}
+#karte .mapcard{border-radius:28px!important;box-shadow:0 0 0 1px rgba(58,214,196,.28),0 18px 40px -18px rgba(0,0,0,.7)!important;background:#0c3640!important}
+.secl{font:600 15px Outfit,system-ui,sans-serif!important;text-transform:none!important;color:var(--sea)!important;margin:26px 8px 10px!important;letter-spacing:0!important}
+.qcard{background:transparent!important;padding:0!important}
+.qcard .secl{margin:18px 8px 8px!important}
+.qcard .mine{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px!important;padding:0!important;overflow:visible!important}
+.qcard .mine button{flex-direction:column!important;justify-content:center;gap:5px!important;min-height:72px!important;height:auto!important;padding:10px 4px!important;border-radius:20px!important;background:var(--card)!important;border:1px solid var(--line)!important;color:var(--ink)!important;font:600 12.5px Outfit,system-ui,sans-serif!important}
+.qcard .mine button svg{width:22px!important;height:22px!important;color:var(--sea)}
+.qcard .mine .sunb svg{color:var(--sun)}
+.qcard .mine .wherebtn,.acts5 .wherebtn{background:var(--coral)!important;border-color:var(--coral)!important;color:var(--onc)!important}
+.qcard .mine .wherebtn svg{color:var(--onc)}
+.qcard .mine #mcnt{background:var(--fill2)!important;color:var(--ink)}
+.qcard .lchips{padding:0 0 4px!important;gap:8px!important}
+.lchips button{background:var(--card)!important;border:1px solid var(--line)!important;color:var(--mut)!important;border-radius:99px!important;font:600 15px Outfit,system-ui,sans-serif!important}
+.lchips button[aria-pressed=true]{background:var(--ink)!important;color:#05242a!important;border-color:var(--ink)!important}
+.below .mside{background:var(--card)!important;border-radius:26px!important;border:1px solid var(--line)}
+.pc h3{font-weight:700!important;letter-spacing:-.02em!important}
+.master{background:var(--card)!important;border-radius:24px!important;border:1px solid var(--line)!important;overflow:hidden}
+.acc>summary{min-height:62px!important;padding:12px 18px!important}
+.acc>summary .tt{flex-direction:column-reverse!important;gap:1px!important}
+.acc>summary .eyebrow{display:block!important;color:var(--mut)!important;font:500 13px Outfit,system-ui,sans-serif!important}
+.acc>summary .st{font-size:19px!important;font-weight:600!important;letter-spacing:-.01em!important}
+.acc>summary i::after{color:var(--sea)!important}
+.acc[open]>summary .st{color:var(--sea)}
+.gm.am,.acts .pri,.rowb .ok,.poiact button[aria-pressed=true].v,.poiact button[aria-pressed=true].w,.you,.mhint{background:var(--coral)!important;color:var(--onc)!important}
+.gm,.nav2 .gm:not(.am),.poiact button,.rowb button,.acts a,.acts button,.tc button,.rc button,.addhere button,.arrows button{border-radius:14px!important}
+.tc .row button{background:rgba(246,239,225,.92)!important;color:#05242a!important}
+.bt{background:var(--fill)!important;border:1px solid var(--line)!important;border-radius:22px!important}
+.bt.hot .v{color:var(--coral)!important}.bt.lime .v{color:var(--sun)!important}
+.bt .k{font:600 13px Outfit,system-ui,sans-serif!important;text-transform:none}
+.wxt{background:linear-gradient(160deg,#0f5560,#0b333a)!important}
+.wxh{background:rgba(5,36,42,.45)!important}
+.liveb{background:var(--mat)!important;color:var(--sea)!important}
+.liveb.fol{background:var(--sea)!important;color:#05242a!important}
+.legb,.zr1{background:var(--mat)!important;color:var(--ink)!important;font-family:Outfit,system-ui,sans-serif!important;font-weight:600!important}
+.phadd{color:var(--sea)!important;border-color:rgba(58,214,196,.5)!important}
+.phvtop button{color:var(--sea)!important}
+footer{color:var(--mut)!important;font-family:Outfit,system-ui,sans-serif}
 </style>
 <footer>Fahrzeiten, Preise und Termine sind Richtwerte, Stand Dezember 2026. Frag vor Ort kurz nach. Fotos von Wikimedia Commons, Urheber und Lizenz stehen jeweils am Bild.</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -1090,4 +1137,4 @@ Promise.all([fetch(WXU).then(r=>r.ok?r.json():null),fetch(MXU).then(r=>r.ok?r.js
 const wave=m&&m.current&&m.current.wave_height!=null?m.current.wave_height:null;cache={w,m:wave,t:Date.now()};try{localStorage.setItem("kp_wx",JSON.stringify(cache))}catch(e){}draw(w,wave,cache.t)}).catch(()=>{}).finally(()=>{busy=0})}
 load();document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});setInterval(()=>{if(!document.hidden)load()},10*6e4);
 wb.onclick=()=>{document.getElementById("praktisch").open=true;setTimeout(()=>wt.scrollIntoView({behavior:"smooth",block:"start"}),60)}}
-}</script><script>{const V="20261218093251";let busy=0;const chk=()=>{if(busy)return;busy=1;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(!j.v||j.v===V)return;const u=new URL(location.href);const k="kp_upd_"+j.v;if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString())}else if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,1);u.searchParams.set("r",Date.now());location.replace(u.toString())}}).catch(()=>{}).finally(()=>{busy=0})};chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});addEventListener("pageshow",chk);addEventListener("focus",chk);setInterval(()=>{if(!document.hidden)chk()},300000);}</script><script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></body></html>
+}</script><script>{const V="20261218093854";let busy=0;const chk=()=>{if(busy)return;busy=1;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(!j.v||j.v===V)return;const u=new URL(location.href);const k="kp_upd_"+j.v;if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString())}else if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,1);u.searchParams.set("r",Date.now());location.replace(u.toString())}}).catch(()=>{}).finally(()=>{busy=0})};chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});addEventListener("pageshow",chk);addEventListener("focus",chk);setInterval(()=>{if(!document.hidden)chk()},300000);}</script><script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></body></html>
