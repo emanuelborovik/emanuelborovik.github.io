@@ -552,6 +552,9 @@ footer{color:var(--mut)!important;font-size:12px!important}
 .master{margin:0 10px!important}
 .master>.accs>.acc:first-child{border-top:0!important}
 @media(min-width:1260px){.master{margin-inline:auto!important}}
+.mtl{bottom:10px;pointer-events:none}
+.mtl>*{pointer-events:auto}
+.mtl .leg{max-height:none;min-height:0;flex:0 1 auto;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 </style>
 <footer>Fahrzeiten, Preise und Termine sind Richtwerte, Stand Dezember 2026. Frag vor Ort kurz nach. Fotos von Wikimedia Commons, Urheber und Lizenz stehen jeweils am Bild.</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -1087,4 +1090,4 @@ Promise.all([fetch(WXU).then(r=>r.ok?r.json():null),fetch(MXU).then(r=>r.ok?r.js
 const wave=m&&m.current&&m.current.wave_height!=null?m.current.wave_height:null;cache={w,m:wave,t:Date.now()};try{localStorage.setItem("kp_wx",JSON.stringify(cache))}catch(e){}draw(w,wave,cache.t)}).catch(()=>{}).finally(()=>{busy=0})}
 load();document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});setInterval(()=>{if(!document.hidden)load()},10*6e4);
 wb.onclick=()=>{document.getElementById("praktisch").open=true;setTimeout(()=>wt.scrollIntoView({behavior:"smooth",block:"start"}),60)}}
-}</script><script>{const V="20261218092905";let busy=0;const chk=()=>{if(busy)return;busy=1;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(!j.v||j.v===V)return;const u=new URL(location.href);const k="kp_upd_"+j.v;if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString())}else if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,1);u.searchParams.set("r",Date.now());location.replace(u.toString())}}).catch(()=>{}).finally(()=>{busy=0})};chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});addEventListener("pageshow",chk);addEventListener("focus",chk);setInterval(()=>{if(!document.hidden)chk()},300000);}</script><script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></body></html>
+}</script><script>{const V="20261218093251";let busy=0;const chk=()=>{if(busy)return;busy=1;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(!j.v||j.v===V)return;const u=new URL(location.href);const k="kp_upd_"+j.v;if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString())}else if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,1);u.searchParams.set("r",Date.now());location.replace(u.toString())}}).catch(()=>{}).finally(()=>{busy=0})};chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});addEventListener("pageshow",chk);addEventListener("focus",chk);setInterval(()=>{if(!document.hidden)chk()},300000);}</script><script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></body></html>
