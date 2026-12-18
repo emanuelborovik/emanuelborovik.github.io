@@ -33,6 +33,8 @@ Dieser Ordner enthält den Quellcode. GitHub Pages veröffentlicht ihn nicht, we
   - `parts_tap.js`: Antippen der Karte zeigt eine rote Nadel, den Straßenweg über `routeG()` (Dijkstra auf `GR`) und Vorschläge in der Nähe.
   - `parts_photos.js`: Fotos groß oben in der Spot-Karte und „Deine Fotos“. Eigene Fotos liegen nur auf dem iPhone, in IndexedDB `kp_photos` als ArrayBuffer.
   - `parts_live.js`: Live-Standort. Knopf unten rechts auf der Karte, die Karte folgt, Richtungskegel (Kompass oder GPS-Kurs). Bei einem gewählten Ziel: Straßenroute ab Standort, Leiste mit Restweg und Zeit, „Los“ startet das Mitfahren. Wake Lock hält den Bildschirm an.
+  - `parts_wx.js`: Wetter live über Open-Meteo (ohne Schlüssel): Knopf oben rechts in der Kopfzeile und Kachel „Wetter jetzt“ in „Praktisch“ mit Regen, Wind, Wellen und Tipps (welche Küste ruhiger ist, Seegang für Boote). Letzter Stand in localStorage `kp_wx`, damit es auch ohne Netz etwas zeigt.
+- `sw.js`: Offline-Modus (Service Worker), nur für die GitHub-Version. `make_gh.py` kopiert ihn mit Versionsnummer und Bildliste nach `kp-2612/sw.js` und registriert ihn. Seite: erst Netz (6 s), sonst Kopie. d3, Bilder und Symbol kommen aus dem Speicher. Neue Bilder landen automatisch in der Liste.
 - `osm/`: Kartendaten aus OpenStreetMap.
   - `build.py` liest `osm.pkl` und `poi.json`. Daraus erzeugt es `mapdata.json` (Küste, Straßen, Routen ab der Unterkunft, POIs) und `graph.json` (Straßennetz für das Routing in der App).
   - Nach Änderungen an `poi.json` im Ordner `osm/` `python3 build.py` ausführen, danach `build.sh`.
