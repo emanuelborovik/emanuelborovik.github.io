@@ -1,5 +1,5 @@
 // Offline-Modus: Seite, d3 und Bilder bleiben auf dem iPhone. Wird von make_gh.py nach kp-2612/sw.js kopiert.
-const V="20261218085924",C="kp-"+V,PAGE="./",D3="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js";
+const V="20261218092905",C="kp-"+V,PAGE="./",D3="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js";
 const PRE=["icon.png","manifest.webmanifest",...["img/amphawan.webp", "img/bottle.webp", "img/chaloklum.webp", "img/guanyin.webp", "img/haadrin.webp", "img/haadyao.webp", "img/khaora.webp", "img/khaotham.webp", "img/madueawan.webp", "img/nai.webp", "img/pho.webp", "img/phukhaonoi.webp", "img/relief.webp", "img/relief_d.webp", "img/relief_l.webp", "img/secret.webp", "img/srithanu.webp", "img/thansadet.webp", "img/thongsala.webp", "img/tnp.webp", "img/tnpwat.webp"]];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(async c=>{
 await Promise.all(PRE.map(u=>c.add(u).catch(()=>{})));

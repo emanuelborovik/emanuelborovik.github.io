@@ -238,12 +238,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 <button class="zr1" id="zr" aria-label="Ganze Insel zeigen">Insel</button>
 <div class="sbar"><span id="sbl">1 km</span><div id="sbar"></div></div>
 <span class="osm">&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Relief: Mapzen/AWS Terrain Tiles</span></div>
+</div>
+</section>
+<section class="wrap below" id="steuer">
+<h2 class="secl">Schnellzugriff</h2>
+<div class="qcard">
 <div class="mine acts5"><button id="goSun" class="sunb" aria-label="Sonnenuntergang heute"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 13h1" /> <path d="M20 13h1" /> <path d="M5.6 6.6l.7 .7" /> <path d="M18.4 6.6l-.7 .7" /> <path d="M8 13a4 4 0 1 1 8 0" /> <path d="M3 17h18" /> <path d="M7 20h5" /> <path d="M16 20h1" /> <path d="M12 5v-1" /> </svg><span id="sunT">–</span></button><button id="goWhere" class="wherebtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18.5l7.265 2.463c.196 .077 .42 .032 .57 -.116a.548 .548 0 0 0 .134 -.572l-7.969 -17.275l-7.97 17.275a.547 .547 0 0 0 .135 .572c.15 .148 .374 .193 .57 .116l7.265 -2.463" /></svg><span>Standort</span></button><button id="goMine" class="minebtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z" /></svg><span>Meine <span id="mcnt">0</span></span></button><button id="goVilla"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l-2 0l9 -9l9 9l-2 0" /><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" /><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" /></svg><span>Zuhause</span></button><button id="goGym"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h1" /><path d="M6 8h-2a1 1 0 0 0 -1 1v6a1 1 0 0 0 1 1h2" /><path d="M6 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1 -1v-10a1 1 0 0 0 -1 -1h-1a1 1 0 0 0 -1 1z" /><path d="M9 12h6" /><path d="M15 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1 -1v-10a1 1 0 0 0 -1 -1h-1a1 1 0 0 0 -1 1z" /><path d="M18 8h2a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-2" /><path d="M22 12h-1" /></svg><span>Gym</span></button></div>
+<h2 class="secl">Auf der Karte zeigen</h2>
 <div class="lchips" id="lchips"></div>
+</div>
 <div class="mside">
 <div id="mf" hidden></div>
 <div id="poi"></div>
-</div>
 </div>
 </section>
 <style>
@@ -285,7 +291,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .more[open]>summary::after{transform:rotate(45deg)}
 .more .mimg{display:block;width:100%;height:190px;object-fit:cover;border-radius:16px;margin:4px 0 10px}
 </style>
-<details class="acc master" id="mehr"><summary><span class="tt"><span class="eyebrow">Regionen, Tempel, Essen und mehr</span><span class="st">Mehr entdecken</span></span><i aria-hidden="true">+</i></summary><div class="accs">
+<h2 class="secl">Entdecken</h2>
+<div class="acc master" id="mehr"><div class="accs">
 <details class="acc" id="regionen"><summary><span class="tt"><span class="eyebrow">6 Regionen</span><span class="st">Regionen</span></span><i aria-hidden="true">+</i></summary><div class="accb"><div style="display:flex;justify-content:flex-end;margin-bottom:10px"><div class="arrows" data-for="rcar"><button aria-label="Zurück">&larr;</button><button aria-label="Weiter">&rarr;</button></div></div>
 <div class="car" id="rcar"></div>
 </div></details>
@@ -387,7 +394,7 @@ footer{padding:40px 18px 48px;color:var(--mut);font-size:13px;text-align:center;
 <div class="bt w"><span class="k">WETTER IM DEZEMBER</span><p>Das Ende der Regenzeit im Golf. Kurze Schauer und mehr Wind sind möglich, zum Monatsende wird es meist trockener und sonniger.</p></div>
 </div>
 </div></details>
-</div></details>
+</div></div>
 <style>:root{color-scheme:dark;--disp:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",system-ui,sans-serif;--bg:#f2f2f7;--bg2:#ffffff;--card:#ffffff;--ink:#000000;--mut:#8a8a8e;--line:rgba(60,60,67,.18);--fill:rgba(120,120,128,.12);--fill2:rgba(120,120,128,.2);--blue:#007aff;--green:#34c759;--orange:#ff9500;--mat:rgba(255,255,255,.78)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000000;--bg2:#1c1c1e;--card:#1c1c1e;--ink:#ffffff;--mut:#8d8d93;--line:rgba(84,84,88,.6);--fill:rgba(118,118,128,.24);--fill2:rgba(118,118,128,.32);--blue:#0a84ff;--green:#30d158;--orange:#ff9f0a;--mat:rgba(30,30,32,.72)}}
 :root[data-theme=dark]{--bg:#000000;--bg2:#1c1c1e;--card:#1c1c1e;--ink:#ffffff;--mut:#8d8d93;--line:rgba(84,84,88,.6);--fill:rgba(118,118,128,.24);--fill2:rgba(118,118,128,.32);--blue:#0a84ff;--green:#30d158;--orange:#ff9f0a;--mat:rgba(30,30,32,.72)}
@@ -533,6 +540,18 @@ footer{color:var(--mut)!important;font-size:12px!important}
 .wxh span{font-size:20px;line-height:1.2}.wxh b{font-size:15px;font-weight:600}
 .wxt .wxcr{font-size:11px;color:var(--mut)}
 .wxb[hidden],.wxt[hidden]{display:none!important}
+#karte .mapcard{display:block}
+.below{padding-inline:10px!important;max-width:1240px;margin:auto}
+.secl{font:600 13px -apple-system,system-ui,sans-serif!important;letter-spacing:0!important;text-transform:uppercase;color:var(--mut);margin:22px 16px 8px!important}
+.qcard .secl{margin:6px 6px 0!important}
+.qcard{background:var(--card);border-radius:16px;padding:10px 6px 4px}
+.qcard .mine{padding:2px 6px 6px}
+.qcard .lchips{padding:8px 6px 10px}
+.below .mside{background:var(--card);border-radius:16px;margin-top:12px}
+.below .mside:has(#poi:empty){display:none!important}
+.master{margin:0 10px!important}
+.master>.accs>.acc:first-child{border-top:0!important}
+@media(min-width:1260px){.master{margin-inline:auto!important}}
 </style>
 <footer>Fahrzeiten, Preise und Termine sind Richtwerte, Stand Dezember 2026. Frag vor Ort kurz nach. Fotos von Wikimedia Commons, Urheber und Lizenz stehen jeweils am Bild.</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -1067,5 +1086,5 @@ function load(){if(busy||cache&&Date.now()-cache.t<15*6e4)return;busy=1;
 Promise.all([fetch(WXU).then(r=>r.ok?r.json():null),fetch(MXU).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([w,m])=>{if(!w||!w.current)return;
 const wave=m&&m.current&&m.current.wave_height!=null?m.current.wave_height:null;cache={w,m:wave,t:Date.now()};try{localStorage.setItem("kp_wx",JSON.stringify(cache))}catch(e){}draw(w,wave,cache.t)}).catch(()=>{}).finally(()=>{busy=0})}
 load();document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});setInterval(()=>{if(!document.hidden)load()},10*6e4);
-wb.onclick=()=>{document.getElementById("mehr").open=true;document.getElementById("praktisch").open=true;setTimeout(()=>wt.scrollIntoView({behavior:"smooth",block:"start"}),60)}}
-}</script><script>{const V="20261218085924";let busy=0;const chk=()=>{if(busy)return;busy=1;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(!j.v||j.v===V)return;const u=new URL(location.href);const k="kp_upd_"+j.v;if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString())}else if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,1);u.searchParams.set("r",Date.now());location.replace(u.toString())}}).catch(()=>{}).finally(()=>{busy=0})};chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});addEventListener("pageshow",chk);addEventListener("focus",chk);setInterval(()=>{if(!document.hidden)chk()},300000);}</script><script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></body></html>
+wb.onclick=()=>{document.getElementById("praktisch").open=true;setTimeout(()=>wt.scrollIntoView({behavior:"smooth",block:"start"}),60)}}
+}</script><script>{const V="20261218092905";let busy=0;const chk=()=>{if(busy)return;busy=1;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(!j.v||j.v===V)return;const u=new URL(location.href);const k="kp_upd_"+j.v;if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString())}else if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,1);u.searchParams.set("r",Date.now());location.replace(u.toString())}}).catch(()=>{}).finally(()=>{busy=0})};chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});addEventListener("pageshow",chk);addEventListener("focus",chk);setInterval(()=>{if(!document.hidden)chk()},300000);}</script><script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></body></html>

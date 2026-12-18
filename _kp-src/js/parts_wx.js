@@ -35,4 +35,4 @@ function load(){if(busy||cache&&Date.now()-cache.t<15*6e4)return;busy=1;
 Promise.all([fetch(WXU).then(r=>r.ok?r.json():null),fetch(MXU).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([w,m])=>{if(!w||!w.current)return;
 const wave=m&&m.current&&m.current.wave_height!=null?m.current.wave_height:null;cache={w,m:wave,t:Date.now()};try{localStorage.setItem("kp_wx",JSON.stringify(cache))}catch(e){}draw(w,wave,cache.t)}).catch(()=>{}).finally(()=>{busy=0})}
 load();document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});setInterval(()=>{if(!document.hidden)load()},10*6e4);
-wb.onclick=()=>{document.getElementById("mehr").open=true;document.getElementById("praktisch").open=true;setTimeout(()=>wt.scrollIntoView({behavior:"smooth",block:"start"}),60)}}
+wb.onclick=()=>{document.getElementById("praktisch").open=true;setTimeout(()=>wt.scrollIntoView({behavior:"smooth",block:"start"}),60)}}
