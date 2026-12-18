@@ -9,14 +9,23 @@ top.innerHTML=`<button id="mAddMap" class="pri"><svg viewBox="0 0 24 24" fill="n
 st.prepend(top);
 const ls=document.createElement("div");ls.className="mbox";st.appendChild(ls);
 function list(){const L=[...MARKS].sort((a,b)=>b.ts-a.ts);
-ls.innerHTML=`<h2 class="secl">Meine Spots${L.length?" · "+L.length:""}</h2>${L.length?`<div class="mlist mall">${L.map(m=>`<button data-id="${esc(m.id)}"><i style="background:${MKC[m.kind][1]}"></i><span><b>${esc(m.name)}</b><small>${m.typ==="essen"?"Essen · ":""}${m.stars?"★".repeat(m.stars)+" · ":""}${MKC[m.kind][0]}${m.note?" · "+esc(m.note.slice(0,50)):""}</small></span></button>`).join("")}</div>`:`<p class="mempty">Noch keine Spots. Tippe auf „Neuen Spot eintragen“ und dann auf die Stelle in der Karte, oder einfach direkt auf die Karte.</p>`}`;
+const op=ls.querySelector("details")?ls.querySelector("details").open:false;
+ls.innerHTML=`<details class="mfold"${op?" open":""}><summary><span>Meine Spots</span><em>${L.length}</em><i aria-hidden="true"></i></summary>${L.length?`<div class="mlist mall">${L.map(m=>`<button data-id="${esc(m.id)}"><i style="background:${MKC[m.kind][1]}"></i><span><b>${esc(m.name)}</b><small>${m.typ==="essen"?"Essen · ":""}${m.stars?"★".repeat(m.stars)+" · ":""}${MKC[m.kind][0]}${m.note?" · "+esc(m.note.slice(0,50)):""}</small></span></button>`).join("")}</div>`:`<p class="mempty">Noch keine Spots. Tippe auf „Neuen Spot eintragen“ und dann auf die Stelle in der Karte, oder einfach direkt auf die Karte.</p>`}</details>`;
 ls.querySelectorAll(".mall button").forEach(b=>b.onclick=()=>{const m=MARKS.find(x=>x.id===b.dataset.id);if(!m)return;if(m.poi)pick(POI.findIndex(p=>p.id===m.poi));else showMark(m.id);window.scrollTo({top:0,behavior:"smooth"})})}
 const dm=drawMarks;drawMarks=function(){dm();list()};list();
-document.getElementById("mAddMap").onclick=()=>{document.getElementById("markb").click();window.scrollTo({top:0,behavior:"smooth"})};
+document.getElementById("mAddMap").onclick=()=>{document.getElementById("markb").click();poi.innerHTML="";window.scrollTo({top:0,behavior:"smooth"})};
 const hb=document.getElementById("mAddHere");
 hb.onclick=()=>{if(!navigator.geolocation){hb.textContent="Standort nicht verfügbar";return}const t0=hb.innerHTML;hb.textContent="Suche Standort …";
 navigator.geolocation.getCurrentPosition(p=>{hb.innerHTML=t0;const x=(p.coords.longitude-99.95)*4000*KC,y=(9.81-p.coords.latitude)*4000;
 if(x<0||y<0||x>D.w||y>D.h){hb.textContent="Du bist nicht auf der Insel";setTimeout(()=>hb.innerHTML=t0,2500);return}
 clear();tmp={id:"tmp",kind:"v",typ:"ort",stars:0,name:"",note:"",x,y,ts:Date.now()};drawMarks();form(tmp,true);
 S.transition().duration(600).call(zoom.transform,d3.zoomIdentity.translate(D.w/2,D.h/2).scale(Math.max(k,5)).translate(-x,-y));window.scrollTo({top:0,behavior:"smooth"})},
-()=>{hb.textContent="Standort nicht freigegeben";setTimeout(()=>hb.innerHTML=t0,2500)},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})}}
+()=>{hb.textContent="Standort nicht freigegeben";setTimeout(()=>hb.innerHTML=t0,2500)},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})}
+// Spot öffnen: Fenster über der Seite, Hintergrund unscharf
+const ms=st.querySelector(".mside");const sh=document.createElement("div");sh.className="msheet";
+const cb=document.createElement("button");cb.className="mclose";cb.setAttribute("aria-label","Schließen");cb.innerHTML="&times;";
+sh.append(cb,poi);ms.appendChild(sh);
+const closeM=()=>{clear();poi.innerHTML="";drawMarks()};
+cb.onclick=closeM;ms.addEventListener("click",e=>{if(e.target===ms)closeM()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&poi.innerHTML)closeM()});
+new MutationObserver(()=>{if(poi.innerHTML)sh.scrollTop=0}).observe(poi,{childList:true})}

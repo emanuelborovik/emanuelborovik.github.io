@@ -641,6 +641,24 @@ h2.secl{margin-left:16px!important}
 .mall button::after{content:"›";margin-left:auto;font-size:22px;color:var(--mut)}
 .mempty{color:var(--mut);margin:0 6px;font-size:15px}
 .onlymine footer{display:none}
+.mfold{background:var(--fill);border-radius:22px;overflow:hidden;margin-top:14px}
+.mfold>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:56px;padding:0 18px;cursor:pointer;font:600 17px Outfit,system-ui,sans-serif}
+.mfold>summary::-webkit-details-marker{display:none}
+.mfold>summary em{font-style:normal;font-weight:500;font-size:14px;color:var(--mut);background:var(--fill2);border-radius:99px;padding:1px 9px}
+.mfold>summary i{margin-left:auto;font-style:normal}.mfold>summary i::after{content:"›";display:block;font-size:24px;color:var(--mut);transition:transform .2s}
+.mfold[open]>summary i::after{transform:rotate(90deg)}
+.mfold .mall{background:transparent;border-radius:0;border-top:.5px solid var(--line)}
+.mfold .mempty{margin:0;padding:0 18px 16px}
+.mbox .secl{display:none}
+.onlymine .below .mside{position:fixed;inset:0;z-index:60;margin:0!important;border-radius:0!important;background:rgba(3,20,24,.38)!important;-webkit-backdrop-filter:blur(16px) saturate(120%);backdrop-filter:blur(16px) saturate(120%);display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 16px) 14px calc(env(safe-area-inset-bottom) + 16px)!important;animation:mfade .2s ease}
+.msheet{position:relative;width:100%;max-width:520px;max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--card);border-radius:26px;box-shadow:0 24px 60px rgba(0,0,0,.45);animation:mpop .22s ease}
+.msheet #poi .pc{background:transparent!important;border:0!important}
+.mclose{position:sticky;top:10px;float:right;margin:10px 10px -46px 0;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:var(--fill2);color:var(--ink);font-size:24px;line-height:1;display:grid;place-items:center}
+html.onlymine:has(#poi:not(:empty)){overflow:hidden}
+@keyframes mfade{from{opacity:0}}@keyframes mpop{from{transform:translateY(12px) scale(.98);opacity:0}}
+.msheet .mform{margin-top:22px}
+.mall i{margin:0!important;position:static!important}
+.mfold .mall button{padding:14px 18px!important;margin:0!important;width:100%}
 </style>
 <footer>Fahrzeiten, Preise und Termine sind Richtwerte, Stand Dezember 2026. Frag vor Ort kurz nach. Fotos von Wikimedia Commons, Urheber und Lizenz stehen jeweils am Bild.</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -1187,15 +1205,24 @@ top.innerHTML=`<button id="mAddMap" class="pri"><svg viewBox="0 0 24 24" fill="n
 st.prepend(top);
 const ls=document.createElement("div");ls.className="mbox";st.appendChild(ls);
 function list(){const L=[...MARKS].sort((a,b)=>b.ts-a.ts);
-ls.innerHTML=`<h2 class="secl">Meine Spots${L.length?" · "+L.length:""}</h2>${L.length?`<div class="mlist mall">${L.map(m=>`<button data-id="${esc(m.id)}"><i style="background:${MKC[m.kind][1]}"></i><span><b>${esc(m.name)}</b><small>${m.typ==="essen"?"Essen · ":""}${m.stars?"★".repeat(m.stars)+" · ":""}${MKC[m.kind][0]}${m.note?" · "+esc(m.note.slice(0,50)):""}</small></span></button>`).join("")}</div>`:`<p class="mempty">Noch keine Spots. Tippe auf „Neuen Spot eintragen“ und dann auf die Stelle in der Karte, oder einfach direkt auf die Karte.</p>`}`;
+const op=ls.querySelector("details")?ls.querySelector("details").open:false;
+ls.innerHTML=`<details class="mfold"${op?" open":""}><summary><span>Meine Spots</span><em>${L.length}</em><i aria-hidden="true"></i></summary>${L.length?`<div class="mlist mall">${L.map(m=>`<button data-id="${esc(m.id)}"><i style="background:${MKC[m.kind][1]}"></i><span><b>${esc(m.name)}</b><small>${m.typ==="essen"?"Essen · ":""}${m.stars?"★".repeat(m.stars)+" · ":""}${MKC[m.kind][0]}${m.note?" · "+esc(m.note.slice(0,50)):""}</small></span></button>`).join("")}</div>`:`<p class="mempty">Noch keine Spots. Tippe auf „Neuen Spot eintragen“ und dann auf die Stelle in der Karte, oder einfach direkt auf die Karte.</p>`}</details>`;
 ls.querySelectorAll(".mall button").forEach(b=>b.onclick=()=>{const m=MARKS.find(x=>x.id===b.dataset.id);if(!m)return;if(m.poi)pick(POI.findIndex(p=>p.id===m.poi));else showMark(m.id);window.scrollTo({top:0,behavior:"smooth"})})}
 const dm=drawMarks;drawMarks=function(){dm();list()};list();
-document.getElementById("mAddMap").onclick=()=>{document.getElementById("markb").click();window.scrollTo({top:0,behavior:"smooth"})};
+document.getElementById("mAddMap").onclick=()=>{document.getElementById("markb").click();poi.innerHTML="";window.scrollTo({top:0,behavior:"smooth"})};
 const hb=document.getElementById("mAddHere");
 hb.onclick=()=>{if(!navigator.geolocation){hb.textContent="Standort nicht verfügbar";return}const t0=hb.innerHTML;hb.textContent="Suche Standort …";
 navigator.geolocation.getCurrentPosition(p=>{hb.innerHTML=t0;const x=(p.coords.longitude-99.95)*4000*KC,y=(9.81-p.coords.latitude)*4000;
 if(x<0||y<0||x>D.w||y>D.h){hb.textContent="Du bist nicht auf der Insel";setTimeout(()=>hb.innerHTML=t0,2500);return}
 clear();tmp={id:"tmp",kind:"v",typ:"ort",stars:0,name:"",note:"",x,y,ts:Date.now()};drawMarks();form(tmp,true);
 S.transition().duration(600).call(zoom.transform,d3.zoomIdentity.translate(D.w/2,D.h/2).scale(Math.max(k,5)).translate(-x,-y));window.scrollTo({top:0,behavior:"smooth"})},
-()=>{hb.textContent="Standort nicht freigegeben";setTimeout(()=>hb.innerHTML=t0,2500)},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})}}
-}</script><script>{const V="20261218121810";let busy=0;const chk=()=>{if(busy)return;busy=1;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(!j.v||j.v===V)return;const u=new URL(location.href);const k="kp_upd_"+j.v;if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString())}else if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,1);u.searchParams.set("r",Date.now());location.replace(u.toString())}}).catch(()=>{}).finally(()=>{busy=0})};chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});addEventListener("pageshow",chk);addEventListener("focus",chk);setInterval(()=>{if(!document.hidden)chk()},300000);}</script><script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></body></html>
+()=>{hb.textContent="Standort nicht freigegeben";setTimeout(()=>hb.innerHTML=t0,2500)},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})}
+// Spot öffnen: Fenster über der Seite, Hintergrund unscharf
+const ms=st.querySelector(".mside");const sh=document.createElement("div");sh.className="msheet";
+const cb=document.createElement("button");cb.className="mclose";cb.setAttribute("aria-label","Schließen");cb.innerHTML="&times;";
+sh.append(cb,poi);ms.appendChild(sh);
+const closeM=()=>{clear();poi.innerHTML="";drawMarks()};
+cb.onclick=closeM;ms.addEventListener("click",e=>{if(e.target===ms)closeM()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&poi.innerHTML)closeM()});
+new MutationObserver(()=>{if(poi.innerHTML)sh.scrollTop=0}).observe(poi,{childList:true})}
+}</script><script>{const V="20261218130240";let busy=0;const chk=()=>{if(busy)return;busy=1;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(!j.v||j.v===V)return;const u=new URL(location.href);const k="kp_upd_"+j.v;if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString())}else if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,1);u.searchParams.set("r",Date.now());location.replace(u.toString())}}).catch(()=>{}).finally(()=>{busy=0})};chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});addEventListener("pageshow",chk);addEventListener("focus",chk);setInterval(()=>{if(!document.hidden)chk()},300000);}</script><script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></body></html>
