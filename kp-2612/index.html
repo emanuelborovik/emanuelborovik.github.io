@@ -626,6 +626,21 @@ body{background:#05242a!important}
 h2.secl{margin-left:16px!important}
 .qcard .secl{margin-left:6px!important}
 .below>h2.secl{margin-left:6px!important}
+/* Nur meine Spots */
+.onlymine .wxb,.onlymine .legb,.onlymine #leg,.onlymine #steuer>h2.secl,.onlymine .qcard,.onlymine #mehr,.onlymine h2.secl:has(+#mehr){display:none!important}
+.madd{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px;margin-top:14px}
+.madd button{min-height:54px;border:0;border-radius:18px;background:var(--fill);color:var(--ink);font:600 15px Outfit,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;line-height:1.15}
+.madd button svg{width:20px;height:20px;flex:none}
+.madd .pri{background:var(--coral);color:var(--onc)}
+.mbox .secl{margin-left:6px!important}
+.mall{display:flex;flex-direction:column;background:var(--fill);border-radius:22px;overflow:hidden}
+.mall button{display:flex;align-items:center;gap:12px;padding:14px 16px;border:0;border-top:.5px solid var(--line);background:transparent;color:var(--ink);text-align:left;font:inherit}
+.mall button:first-child{border-top:0}
+.mall i{flex:none;width:12px;height:12px;border-radius:50%}
+.mall span{display:flex;flex-direction:column;min-width:0}.mall b{font-weight:600;font-size:17px}.mall small{color:var(--mut);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mall button::after{content:"›";margin-left:auto;font-size:22px;color:var(--mut)}
+.mempty{color:var(--mut);margin:0 6px;font-size:15px}
+.onlymine footer{display:none}
 </style>
 <footer>Fahrzeiten, Preise und Termine sind Richtwerte, Stand Dezember 2026. Frag vor Ort kurz nach. Fotos von Wikimedia Commons, Urheber und Lizenz stehen jeweils am Bild.</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -1161,4 +1176,26 @@ Promise.all([fetch(WXU).then(r=>r.ok?r.json():null),fetch(MXU).then(r=>r.ok?r.js
 const wave=m&&m.current&&m.current.wave_height!=null?m.current.wave_height:null;cache={w,m:wave,t:Date.now()};try{localStorage.setItem("kp_wx",JSON.stringify(cache))}catch(e){}draw(w,wave,cache.t)}).catch(()=>{}).finally(()=>{busy=0})}
 load();document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});setInterval(()=>{if(!document.hidden)load()},10*6e4);
 wb.onclick=()=>{document.getElementById("praktisch").open=true;setTimeout(()=>wt.scrollIntoView({behavior:"smooth",block:"start"}),60)}}
-}</script><script>{const V="20261218111413";let busy=0;const chk=()=>{if(busy)return;busy=1;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(!j.v||j.v===V)return;const u=new URL(location.href);const k="kp_upd_"+j.v;if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString())}else if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,1);u.searchParams.set("r",Date.now());location.replace(u.toString())}}).catch(()=>{}).finally(()=>{busy=0})};chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});addEventListener("pageshow",chk);addEventListener("focus",chk);setInterval(()=>{if(!document.hidden)chk()},300000);}</script><script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></body></html>
+// Nur meine Spots (Wunsch Dez. 2026): Vorschläge, Abschnitte und Legende ausgeblendet. Karte zeigt nur eigene Orte (+ Ortsnamen, Zuhause).
+// Der übrige Code bleibt drin, damit man es leicht zurückholen kann: diese Datei aus build.sh nehmen.
+{document.documentElement.classList.add("onlymine");
+Object.keys(LAY).forEach(k=>LAY[k]=0);LAY.mine=1;LAY.names=1;applyLay();
+sugg=()=>"";
+const st=document.getElementById("steuer");
+const top=document.createElement("div");top.className="madd";
+top.innerHTML=`<button id="mAddMap" class="pri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Neuen Spot eintragen</button><button id="mAddHere"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18.5l7.3 2.5c.6.2 1-.4.8-.9L12 3 3.9 20.1c-.2.5.2 1.1.8.9z"/></svg>Hier, wo ich bin</button>`;
+st.prepend(top);
+const ls=document.createElement("div");ls.className="mbox";st.appendChild(ls);
+function list(){const L=[...MARKS].sort((a,b)=>b.ts-a.ts);
+ls.innerHTML=`<h2 class="secl">Meine Spots${L.length?" · "+L.length:""}</h2>${L.length?`<div class="mlist mall">${L.map(m=>`<button data-id="${esc(m.id)}"><i style="background:${MKC[m.kind][1]}"></i><span><b>${esc(m.name)}</b><small>${m.typ==="essen"?"Essen · ":""}${m.stars?"★".repeat(m.stars)+" · ":""}${MKC[m.kind][0]}${m.note?" · "+esc(m.note.slice(0,50)):""}</small></span></button>`).join("")}</div>`:`<p class="mempty">Noch keine Spots. Tippe auf „Neuen Spot eintragen“ und dann auf die Stelle in der Karte, oder einfach direkt auf die Karte.</p>`}`;
+ls.querySelectorAll(".mall button").forEach(b=>b.onclick=()=>{const m=MARKS.find(x=>x.id===b.dataset.id);if(!m)return;if(m.poi)pick(POI.findIndex(p=>p.id===m.poi));else showMark(m.id);window.scrollTo({top:0,behavior:"smooth"})})}
+const dm=drawMarks;drawMarks=function(){dm();list()};list();
+document.getElementById("mAddMap").onclick=()=>{document.getElementById("markb").click();window.scrollTo({top:0,behavior:"smooth"})};
+const hb=document.getElementById("mAddHere");
+hb.onclick=()=>{if(!navigator.geolocation){hb.textContent="Standort nicht verfügbar";return}const t0=hb.innerHTML;hb.textContent="Suche Standort …";
+navigator.geolocation.getCurrentPosition(p=>{hb.innerHTML=t0;const x=(p.coords.longitude-99.95)*4000*KC,y=(9.81-p.coords.latitude)*4000;
+if(x<0||y<0||x>D.w||y>D.h){hb.textContent="Du bist nicht auf der Insel";setTimeout(()=>hb.innerHTML=t0,2500);return}
+clear();tmp={id:"tmp",kind:"v",typ:"ort",stars:0,name:"",note:"",x,y,ts:Date.now()};drawMarks();form(tmp,true);
+S.transition().duration(600).call(zoom.transform,d3.zoomIdentity.translate(D.w/2,D.h/2).scale(Math.max(k,5)).translate(-x,-y));window.scrollTo({top:0,behavior:"smooth"})},
+()=>{hb.textContent="Standort nicht freigegeben";setTimeout(()=>hb.innerHTML=t0,2500)},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})}}
+}</script><script>{const V="20261218121810";let busy=0;const chk=()=>{if(busy)return;busy=1;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(!j.v||j.v===V)return;const u=new URL(location.href);const k="kp_upd_"+j.v;if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString())}else if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,1);u.searchParams.set("r",Date.now());location.replace(u.toString())}}).catch(()=>{}).finally(()=>{busy=0})};chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});addEventListener("pageshow",chk);addEventListener("focus",chk);setInterval(()=>{if(!document.hidden)chk()},300000);}</script><script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></body></html>
