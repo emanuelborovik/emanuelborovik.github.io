@@ -672,5 +672,22 @@ html.onlymine,html.onlymine body{height:100%;overflow:hidden;overscroll-behavior
 .msheet .mall{margin:14px -2px 0;background:var(--fill);border-radius:18px}
 .msheet .mall button{padding:13px 14px!important;width:100%}
 .onlymine .madd button{white-space:nowrap;font-size:14.5px}
+/* Dock unter der Karte (19.12.2026, ersetzt .madd) */
+.onlymine #steuer{display:flex;justify-content:center}
+.dock{display:flex;align-items:flex-end;gap:14px;padding:8px 14px;border-radius:999px;background:rgba(5,36,42,.74);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);box-shadow:0 12px 32px rgba(0,0,0,.4),inset 0 0 0 .5px rgba(246,239,225,.12)}
+.dock .dk{-webkit-appearance:none;appearance:none;position:relative;flex:0 0 64px;width:64px;height:56px;margin:0;padding:0;border:0;border-radius:18px;background:transparent;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:500 11.5px/1 Outfit,-apple-system,system-ui,sans-serif;letter-spacing:0;-webkit-tap-highlight-color:transparent}
+.dock .dk svg{flex:none;width:24px;height:24px;display:block}
+.dock .dk span{display:block;white-space:nowrap;color:var(--mut)}
+.dock .dk:active{background:rgba(246,239,225,.1)}
+.dock .dkp{flex:0 0 64px;width:64px;height:64px;border-radius:50%;margin-top:-22px;background:var(--coral);color:var(--onc);box-shadow:0 8px 20px rgba(255,122,89,.45),0 0 0 5px rgba(5,36,42,.74);transition:transform .2s,background .2s}
+.dock .dkp svg{width:30px;height:30px}
+.dock .dkp.on{transform:rotate(45deg);background:var(--ink)}
+.dock .dk em{position:absolute;top:2px;right:4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--sea);color:#05242a;font:700 11px/18px Outfit,system-ui,sans-serif;font-style:normal;text-align:center}
+.mtoast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 100px);z-index:70;background:rgba(5,36,42,.88);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:var(--ink);font:500 14px Outfit,system-ui,sans-serif;padding:10px 16px;border-radius:99px;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.mtoast[hidden]{display:none}
+.onlymine .liveb{bottom:calc(env(safe-area-inset-bottom) + 98px)!important}
+.onlymine .sbar{bottom:calc(env(safe-area-inset-bottom) + 112px)!important}
+.onlymine .osm{bottom:calc(env(safe-area-inset-bottom) + 94px)!important;font-size:10px!important}
+.onlymine .mhint{bottom:calc(env(safe-area-inset-bottom) + 104px)!important}
 </style>
 <footer>Fahrzeiten, Preise und Termine sind Richtwerte, Stand Dezember 2026. Frag vor Ort kurz nach. Fotos von Wikimedia Commons, Urheber und Lizenz stehen jeweils am Bild.</footer>
