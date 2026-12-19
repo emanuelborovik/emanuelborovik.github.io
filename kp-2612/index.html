@@ -659,6 +659,28 @@ html.onlymine:has(#poi:not(:empty)){overflow:hidden}
 .msheet .mform{margin-top:22px}
 .mall i{margin:0!important;position:static!important}
 .mfold .mall button{padding:14px 18px!important;margin:0!important;width:100%}
+/* Vollbild-Karte (19.12.2026) */
+html.onlymine,html.onlymine body{height:100%;overflow:hidden;overscroll-behavior:none}
+.onlymine header.top{position:fixed;left:0;top:0;z-index:20;padding:calc(env(safe-area-inset-top) + 10px) 16px 0!important;pointer-events:none;background:none!important}
+.onlymine .top h1{font-size:24px!important;text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.onlymine #karte{position:fixed;inset:0;padding:0!important;max-width:none;margin:0;z-index:1}
+.onlymine #karte .mapcard{height:100%;border-radius:0!important;background:#0c3640!important}
+.onlymine .mapbox{height:100%}
+.onlymine #map{width:100%;height:100%;max-height:none}
+.onlymine .zr1{top:calc(env(safe-area-inset-top) + 10px)!important}
+.onlymine .liveb{bottom:calc(env(safe-area-inset-bottom) + 92px)!important;right:14px!important}
+.onlymine .sbar{bottom:calc(env(safe-area-inset-bottom) + 100px)!important;left:16px!important}
+.onlymine .osm{bottom:calc(env(safe-area-inset-bottom) + 80px)!important;left:16px!important}
+.onlymine .mhint{bottom:calc(env(safe-area-inset-bottom) + 96px)!important}
+.onlymine #steuer{position:fixed;left:0;right:0;bottom:0;z-index:30;max-width:none!important;padding:0 12px calc(env(safe-area-inset-bottom) + 12px)!important;pointer-events:none}
+.onlymine #steuer>*{pointer-events:auto}
+.onlymine .madd{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.1fr);margin:0 auto;max-width:560px;padding:8px;border-radius:24px;background:rgba(5,36,42,.72);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.onlymine .madd button{min-height:50px;border-radius:17px;background:rgba(246,239,225,.1)}
+.onlymine .madd .pri{background:var(--coral)}
+.madd em{font-style:normal;font-size:13px;background:var(--fill2);border-radius:99px;padding:0 7px;margin-left:2px}
+.msheet .mall{margin:14px -2px 0;background:var(--fill);border-radius:18px}
+.msheet .mall button{padding:13px 14px!important;width:100%}
+.onlymine .madd button{white-space:nowrap;font-size:14.5px}
 </style>
 <footer>Fahrzeiten, Preise und Termine sind Richtwerte, Stand Dezember 2026. Frag vor Ort kurz nach. Fotos von Wikimedia Commons, Urheber und Lizenz stehen jeweils am Bild.</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -736,7 +758,7 @@ m.g.addEventListener("click",e=>{e.stopPropagation();showFood(zi)});m.g.addEvent
 const home=marker(D.start[0],D.start[1],"villa","#c6f36b");home.g.classList.add("home");home.lab.textContent="Unterkunft";home.g.style.pointerEvents="none";
 const scoot=el("g",{class:"scoot",display:"none"},Z);const sc=el("circle",{fill:"#c6f36b",stroke:"#fff"},scoot);const si=ico("scooter",scoot);
 let k=1,tr=d3.zoomIdentity;
-const PXF=()=>{const w=svg.getBoundingClientRect().width;return w>0?w/D.w:0.68};
+const PXF=()=>{const b=svg.getBoundingClientRect();return b.width>0?Math.min(b.width/D.w,(b.height||1e9)/D.h):0.68};
 const FS=px=>px/(k*PXF());
 const LBL=(t,X,Y,px,sw)=>{const f=PXF();t.setAttribute("x",0);t.setAttribute("y",0);t.setAttribute("font-size",(px/f).toFixed(2));t.setAttribute("stroke-width",((sw||3.4)/f).toFixed(2));t.setAttribute("text-rendering","geometricPrecision");t.setAttribute("transform",`translate(${X},${Y}) scale(${1/k})`)};const LS=()=>k<3?12:k<8?13:14;
 function place(m,big){const full=big||k>=2.4;const r=(big?12.5:full?10:5)/Math.pow(k,.8);const o=(full?1.6:.9)/k,e=(full?1.2:.6)/k;
@@ -762,14 +784,14 @@ function fit(b,pad=40,max=6){const kk=Math.max(1,Math.min(max,Math.min(D.w/(b.wi
 S.transition().duration(800).call(zoom.transform,d3.zoomIdentity.translate(D.w/2,D.h/2).scale(kk).translate(-(b.x+b.width/2),-(b.y+b.height/2)))}
 document.getElementById("zr").onclick=()=>{clear();S.transition().duration(700).call(zoom.transform,d3.zoomIdentity)};
 const sb=document.getElementById("sbar"),sbl=document.getElementById("sbl");
-function scale(){const cw=svg.getBoundingClientRect().width||D.w;const pxkm=36*k*cw/D.w;let m=1000;for(const c of [5000,2000,1000,500,200,100]){if(pxkm*c/1000<=110){m=c;break}}sb.style.width=(pxkm*m/1000)+"px";sbl.textContent=m>=1000?(m/1000)+" km":m+" m"}
+function scale(){const pxkm=36*k*PXF();let m=1000;for(const c of [5000,2000,1000,500,200,100]){if(pxkm*c/1000<=110){m=c;break}}sb.style.width=(pxkm*m/1000)+"px";sbl.textContent=m>=1000?(m/1000)+" km":m+" m"}
 let iso=false;const isoB=document.getElementById("isob"),isoL=document.getElementById("isol");
 isoB.onclick=()=>{iso=!iso;ISO.setAttribute("display",iso?"":"none");RD.style.opacity=iso?.25:1;isoB.setAttribute("aria-pressed",iso);isoL.hidden=!iso;
 if(iso){clear();S.transition().duration(700).call(zoom.transform,d3.zoomIdentity);poi.innerHTML=`<div class="pc"><div class="b"><span class="tag" style="background:#c6f36b;color:#071a16">Fahrzeit-Karte</span><h3 style="margin-top:10px">Wie weit ist alles?</h3><p class="hint" style="margin-top:6px">Jede Straße ist nach der Fahrzeit mit dem Roller ab eurer Unterkunft eingefärbt. Grün ist unter 10 Minuten, Rot über 30 Minuten.</p></div></div>`}};
 let anim=0;const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function animate(paths){cancelAnimationFrame(anim);scoot.setAttribute("display","");const L=paths.map(p=>p.getTotalLength());const tot=L.reduce((a,b)=>a+b,0);
 let t0=performance.now();
-const step=now=>{const dt=(now-t0)/1000;const dr=Math.min(1,dt/1.3);const f=k*(svg.getBoundingClientRect().width||D.w)/D.w,Ls=L[0]*f;if(!RM&&dr<1){route.style.strokeDasharray=Ls+" "+(Ls*2);route.style.strokeDashoffset=Ls*(1-dr)}else{route.style.strokeDasharray="";route.style.strokeDashoffset=""}
+const step=now=>{const dt=(now-t0)/1000;const dr=Math.min(1,dt/1.3);const f=k*PXF(),Ls=L[0]*f;if(!RM&&dr<1){route.style.strokeDasharray=Ls+" "+(Ls*2);route.style.strokeDashoffset=Ls*(1-dr)}else{route.style.strokeDasharray="";route.style.strokeDashoffset=""}
 const loop=Math.max(3,tot/60);let d=((dt>1.3?dt-1.3:0)%loop)/loop*tot;if(dt<=1.3)d=dr*L[0];
 let pth=paths[0];if(d>L[0]&&paths[1]){pth=paths[1];d-=L[0]}const pt=pth.getPointAtLength(Math.min(d,pth===paths[0]?L[0]:L[1]));
 const s=18/Math.pow(k,.8)/24;sc.setAttribute("cx",pt.x);sc.setAttribute("cy",pt.y);si.setAttribute("transform",`translate(${pt.x-12*s},${pt.y-12*s}) scale(${s})`);
@@ -1201,13 +1223,13 @@ Object.keys(LAY).forEach(k=>LAY[k]=0);LAY.mine=1;LAY.names=1;applyLay();
 sugg=()=>"";
 const st=document.getElementById("steuer");
 const top=document.createElement("div");top.className="madd";
-top.innerHTML=`<button id="mAddMap" class="pri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Neuen Spot eintragen</button><button id="mAddHere"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18.5l7.3 2.5c.6.2 1-.4.8-.9L12 3 3.9 20.1c-.2.5.2 1.1.8.9z"/></svg>Hier, wo ich bin</button>`;
+top.innerHTML=`<button id="mAddMap" class="pri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Spot eintragen</button><button id="mAddHere" aria-label="Spot hier, wo ich bin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18.5l7.3 2.5c.6.2 1-.4.8-.9L12 3 3.9 20.1c-.2.5.2 1.1.8.9z"/></svg>Hier</button><button id="mList"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>Meine<em id="mN">0</em></button>`;
 st.prepend(top);
-const ls=document.createElement("div");ls.className="mbox";st.appendChild(ls);
-function list(){const L=[...MARKS].sort((a,b)=>b.ts-a.ts);
-const op=ls.querySelector("details")?ls.querySelector("details").open:false;
-ls.innerHTML=`<details class="mfold"${op?" open":""}><summary><span>Meine Spots</span><em>${L.length}</em><i aria-hidden="true"></i></summary>${L.length?`<div class="mlist mall">${L.map(m=>`<button data-id="${esc(m.id)}"><i style="background:${MKC[m.kind][1]}"></i><span><b>${esc(m.name)}</b><small>${m.typ==="essen"?"Essen · ":""}${m.stars?"★".repeat(m.stars)+" · ":""}${MKC[m.kind][0]}${m.note?" · "+esc(m.note.slice(0,50)):""}</small></span></button>`).join("")}</div>`:`<p class="mempty">Noch keine Spots. Tippe auf „Neuen Spot eintragen“ und dann auf die Stelle in der Karte, oder einfach direkt auf die Karte.</p>`}</details>`;
-ls.querySelectorAll(".mall button").forEach(b=>b.onclick=()=>{const m=MARKS.find(x=>x.id===b.dataset.id);if(!m)return;if(m.poi)pick(POI.findIndex(p=>p.id===m.poi));else showMark(m.id);window.scrollTo({top:0,behavior:"smooth"})})}
+function list(){document.getElementById("mN").textContent=MARKS.length}
+showList=function(){clear();selMark=null;drawMarks();const L=[...MARKS].sort((a,b)=>b.ts-a.ts);
+poi.innerHTML=`<div class="pc"><div class="b"><h3 style="font-size:22px">Meine Spots</h3><p class="hint" style="margin-top:4px">${L.length?(L.length===1?"1 Spot":L.length+" Spots")+" · antippen zeigt ihn auf der Karte":"Noch keine Spots. Tippe auf „Spot eintragen“ und dann auf die Stelle in der Karte."}</p>${L.length?`<div class="mall">${L.map(m=>`<button data-id="${esc(m.id)}"><i style="background:${MKC[m.kind][1]}"></i><span><b>${esc(m.name)}</b><small>${m.typ==="essen"?"Essen · ":""}${m.stars?"★".repeat(m.stars)+" · ":""}${MKC[m.kind][0]}${m.note?" · "+esc(m.note.slice(0,50)):""}</small></span></button>`).join("")}</div>`:""}</div></div>`;
+poi.querySelectorAll(".mall button").forEach(b=>b.onclick=()=>{const m=MARKS.find(x=>x.id===b.dataset.id);if(!m)return;if(m.poi){poi.innerHTML="";pick(POI.findIndex(p=>p.id===m.poi))}else showMark(m.id)})};
+document.getElementById("mList").onclick=()=>showList();
 const dm=drawMarks;drawMarks=function(){dm();list()};list();
 document.getElementById("mAddMap").onclick=()=>{document.getElementById("markb").click();poi.innerHTML="";window.scrollTo({top:0,behavior:"smooth"})};
 const hb=document.getElementById("mAddHere");
@@ -1225,4 +1247,4 @@ const closeM=()=>{clear();poi.innerHTML="";drawMarks()};
 cb.onclick=closeM;ms.addEventListener("click",e=>{if(e.target===ms)closeM()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&poi.innerHTML)closeM()});
 new MutationObserver(()=>{if(poi.innerHTML)sh.scrollTop=0}).observe(poi,{childList:true})}
-}</script><script>{const V="20261218130240";let busy=0;const chk=()=>{if(busy)return;busy=1;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(!j.v||j.v===V)return;const u=new URL(location.href);const k="kp_upd_"+j.v;if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString())}else if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,1);u.searchParams.set("r",Date.now());location.replace(u.toString())}}).catch(()=>{}).finally(()=>{busy=0})};chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});addEventListener("pageshow",chk);addEventListener("focus",chk);setInterval(()=>{if(!document.hidden)chk()},300000);}</script><script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></body></html>
+}</script><script>{const V="20261219103532";let busy=0;const chk=()=>{if(busy)return;busy=1;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(!j.v||j.v===V)return;const u=new URL(location.href);const k="kp_upd_"+j.v;if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString())}else if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,1);u.searchParams.set("r",Date.now());location.replace(u.toString())}}).catch(()=>{}).finally(()=>{busy=0})};chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});addEventListener("pageshow",chk);addEventListener("focus",chk);setInterval(()=>{if(!document.hidden)chk()},300000);}</script><script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></body></html>

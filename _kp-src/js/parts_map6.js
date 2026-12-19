@@ -28,7 +28,7 @@ m.g.addEventListener("click",e=>{e.stopPropagation();showFood(zi)});m.g.addEvent
 const home=marker(D.start[0],D.start[1],"villa","#c6f36b");home.g.classList.add("home");home.lab.textContent="Unterkunft";home.g.style.pointerEvents="none";
 const scoot=el("g",{class:"scoot",display:"none"},Z);const sc=el("circle",{fill:"#c6f36b",stroke:"#fff"},scoot);const si=ico("scooter",scoot);
 let k=1,tr=d3.zoomIdentity;
-const PXF=()=>{const w=svg.getBoundingClientRect().width;return w>0?w/D.w:0.68};
+const PXF=()=>{const b=svg.getBoundingClientRect();return b.width>0?Math.min(b.width/D.w,(b.height||1e9)/D.h):0.68};
 const FS=px=>px/(k*PXF());
 const LBL=(t,X,Y,px,sw)=>{const f=PXF();t.setAttribute("x",0);t.setAttribute("y",0);t.setAttribute("font-size",(px/f).toFixed(2));t.setAttribute("stroke-width",((sw||3.4)/f).toFixed(2));t.setAttribute("text-rendering","geometricPrecision");t.setAttribute("transform",`translate(${X},${Y}) scale(${1/k})`)};const LS=()=>k<3?12:k<8?13:14;
 function place(m,big){const full=big||k>=2.4;const r=(big?12.5:full?10:5)/Math.pow(k,.8);const o=(full?1.6:.9)/k,e=(full?1.2:.6)/k;
@@ -54,14 +54,14 @@ function fit(b,pad=40,max=6){const kk=Math.max(1,Math.min(max,Math.min(D.w/(b.wi
 S.transition().duration(800).call(zoom.transform,d3.zoomIdentity.translate(D.w/2,D.h/2).scale(kk).translate(-(b.x+b.width/2),-(b.y+b.height/2)))}
 document.getElementById("zr").onclick=()=>{clear();S.transition().duration(700).call(zoom.transform,d3.zoomIdentity)};
 const sb=document.getElementById("sbar"),sbl=document.getElementById("sbl");
-function scale(){const cw=svg.getBoundingClientRect().width||D.w;const pxkm=36*k*cw/D.w;let m=1000;for(const c of [5000,2000,1000,500,200,100]){if(pxkm*c/1000<=110){m=c;break}}sb.style.width=(pxkm*m/1000)+"px";sbl.textContent=m>=1000?(m/1000)+" km":m+" m"}
+function scale(){const pxkm=36*k*PXF();let m=1000;for(const c of [5000,2000,1000,500,200,100]){if(pxkm*c/1000<=110){m=c;break}}sb.style.width=(pxkm*m/1000)+"px";sbl.textContent=m>=1000?(m/1000)+" km":m+" m"}
 let iso=false;const isoB=document.getElementById("isob"),isoL=document.getElementById("isol");
 isoB.onclick=()=>{iso=!iso;ISO.setAttribute("display",iso?"":"none");RD.style.opacity=iso?.25:1;isoB.setAttribute("aria-pressed",iso);isoL.hidden=!iso;
 if(iso){clear();S.transition().duration(700).call(zoom.transform,d3.zoomIdentity);poi.innerHTML=`<div class="pc"><div class="b"><span class="tag" style="background:#c6f36b;color:#071a16">Fahrzeit-Karte</span><h3 style="margin-top:10px">Wie weit ist alles?</h3><p class="hint" style="margin-top:6px">Jede Straße ist nach der Fahrzeit mit dem Roller ab eurer Unterkunft eingefärbt. Grün ist unter 10 Minuten, Rot über 30 Minuten.</p></div></div>`}};
 let anim=0;const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function animate(paths){cancelAnimationFrame(anim);scoot.setAttribute("display","");const L=paths.map(p=>p.getTotalLength());const tot=L.reduce((a,b)=>a+b,0);
 let t0=performance.now();
-const step=now=>{const dt=(now-t0)/1000;const dr=Math.min(1,dt/1.3);const f=k*(svg.getBoundingClientRect().width||D.w)/D.w,Ls=L[0]*f;if(!RM&&dr<1){route.style.strokeDasharray=Ls+" "+(Ls*2);route.style.strokeDashoffset=Ls*(1-dr)}else{route.style.strokeDasharray="";route.style.strokeDashoffset=""}
+const step=now=>{const dt=(now-t0)/1000;const dr=Math.min(1,dt/1.3);const f=k*PXF(),Ls=L[0]*f;if(!RM&&dr<1){route.style.strokeDasharray=Ls+" "+(Ls*2);route.style.strokeDashoffset=Ls*(1-dr)}else{route.style.strokeDasharray="";route.style.strokeDashoffset=""}
 const loop=Math.max(3,tot/60);let d=((dt>1.3?dt-1.3:0)%loop)/loop*tot;if(dt<=1.3)d=dr*L[0];
 let pth=paths[0];if(d>L[0]&&paths[1]){pth=paths[1];d-=L[0]}const pt=pth.getPointAtLength(Math.min(d,pth===paths[0]?L[0]:L[1]));
 const s=18/Math.pow(k,.8)/24;sc.setAttribute("cx",pt.x);sc.setAttribute("cy",pt.y);si.setAttribute("transform",`translate(${pt.x-12*s},${pt.y-12*s}) scale(${s})`);

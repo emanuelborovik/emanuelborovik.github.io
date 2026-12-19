@@ -650,5 +650,27 @@ html.onlymine:has(#poi:not(:empty)){overflow:hidden}
 .msheet .mform{margin-top:22px}
 .mall i{margin:0!important;position:static!important}
 .mfold .mall button{padding:14px 18px!important;margin:0!important;width:100%}
+/* Vollbild-Karte (19.12.2026) */
+html.onlymine,html.onlymine body{height:100%;overflow:hidden;overscroll-behavior:none}
+.onlymine header.top{position:fixed;left:0;top:0;z-index:20;padding:calc(env(safe-area-inset-top) + 10px) 16px 0!important;pointer-events:none;background:none!important}
+.onlymine .top h1{font-size:24px!important;text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.onlymine #karte{position:fixed;inset:0;padding:0!important;max-width:none;margin:0;z-index:1}
+.onlymine #karte .mapcard{height:100%;border-radius:0!important;background:#0c3640!important}
+.onlymine .mapbox{height:100%}
+.onlymine #map{width:100%;height:100%;max-height:none}
+.onlymine .zr1{top:calc(env(safe-area-inset-top) + 10px)!important}
+.onlymine .liveb{bottom:calc(env(safe-area-inset-bottom) + 92px)!important;right:14px!important}
+.onlymine .sbar{bottom:calc(env(safe-area-inset-bottom) + 100px)!important;left:16px!important}
+.onlymine .osm{bottom:calc(env(safe-area-inset-bottom) + 80px)!important;left:16px!important}
+.onlymine .mhint{bottom:calc(env(safe-area-inset-bottom) + 96px)!important}
+.onlymine #steuer{position:fixed;left:0;right:0;bottom:0;z-index:30;max-width:none!important;padding:0 12px calc(env(safe-area-inset-bottom) + 12px)!important;pointer-events:none}
+.onlymine #steuer>*{pointer-events:auto}
+.onlymine .madd{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.1fr);margin:0 auto;max-width:560px;padding:8px;border-radius:24px;background:rgba(5,36,42,.72);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.onlymine .madd button{min-height:50px;border-radius:17px;background:rgba(246,239,225,.1)}
+.onlymine .madd .pri{background:var(--coral)}
+.madd em{font-style:normal;font-size:13px;background:var(--fill2);border-radius:99px;padding:0 7px;margin-left:2px}
+.msheet .mall{margin:14px -2px 0;background:var(--fill);border-radius:18px}
+.msheet .mall button{padding:13px 14px!important;width:100%}
+.onlymine .madd button{white-space:nowrap;font-size:14.5px}
 </style>
 <footer>Fahrzeiten, Preise und Termine sind Richtwerte, Stand Dezember 2026. Frag vor Ort kurz nach. Fotos von Wikimedia Commons, Urheber und Lizenz stehen jeweils am Bild.</footer>

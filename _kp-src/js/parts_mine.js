@@ -5,13 +5,13 @@ Object.keys(LAY).forEach(k=>LAY[k]=0);LAY.mine=1;LAY.names=1;applyLay();
 sugg=()=>"";
 const st=document.getElementById("steuer");
 const top=document.createElement("div");top.className="madd";
-top.innerHTML=`<button id="mAddMap" class="pri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Neuen Spot eintragen</button><button id="mAddHere"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18.5l7.3 2.5c.6.2 1-.4.8-.9L12 3 3.9 20.1c-.2.5.2 1.1.8.9z"/></svg>Hier, wo ich bin</button>`;
+top.innerHTML=`<button id="mAddMap" class="pri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Spot eintragen</button><button id="mAddHere" aria-label="Spot hier, wo ich bin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18.5l7.3 2.5c.6.2 1-.4.8-.9L12 3 3.9 20.1c-.2.5.2 1.1.8.9z"/></svg>Hier</button><button id="mList"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>Meine<em id="mN">0</em></button>`;
 st.prepend(top);
-const ls=document.createElement("div");ls.className="mbox";st.appendChild(ls);
-function list(){const L=[...MARKS].sort((a,b)=>b.ts-a.ts);
-const op=ls.querySelector("details")?ls.querySelector("details").open:false;
-ls.innerHTML=`<details class="mfold"${op?" open":""}><summary><span>Meine Spots</span><em>${L.length}</em><i aria-hidden="true"></i></summary>${L.length?`<div class="mlist mall">${L.map(m=>`<button data-id="${esc(m.id)}"><i style="background:${MKC[m.kind][1]}"></i><span><b>${esc(m.name)}</b><small>${m.typ==="essen"?"Essen · ":""}${m.stars?"★".repeat(m.stars)+" · ":""}${MKC[m.kind][0]}${m.note?" · "+esc(m.note.slice(0,50)):""}</small></span></button>`).join("")}</div>`:`<p class="mempty">Noch keine Spots. Tippe auf „Neuen Spot eintragen“ und dann auf die Stelle in der Karte, oder einfach direkt auf die Karte.</p>`}</details>`;
-ls.querySelectorAll(".mall button").forEach(b=>b.onclick=()=>{const m=MARKS.find(x=>x.id===b.dataset.id);if(!m)return;if(m.poi)pick(POI.findIndex(p=>p.id===m.poi));else showMark(m.id);window.scrollTo({top:0,behavior:"smooth"})})}
+function list(){document.getElementById("mN").textContent=MARKS.length}
+showList=function(){clear();selMark=null;drawMarks();const L=[...MARKS].sort((a,b)=>b.ts-a.ts);
+poi.innerHTML=`<div class="pc"><div class="b"><h3 style="font-size:22px">Meine Spots</h3><p class="hint" style="margin-top:4px">${L.length?(L.length===1?"1 Spot":L.length+" Spots")+" · antippen zeigt ihn auf der Karte":"Noch keine Spots. Tippe auf „Spot eintragen“ und dann auf die Stelle in der Karte."}</p>${L.length?`<div class="mall">${L.map(m=>`<button data-id="${esc(m.id)}"><i style="background:${MKC[m.kind][1]}"></i><span><b>${esc(m.name)}</b><small>${m.typ==="essen"?"Essen · ":""}${m.stars?"★".repeat(m.stars)+" · ":""}${MKC[m.kind][0]}${m.note?" · "+esc(m.note.slice(0,50)):""}</small></span></button>`).join("")}</div>`:""}</div></div>`;
+poi.querySelectorAll(".mall button").forEach(b=>b.onclick=()=>{const m=MARKS.find(x=>x.id===b.dataset.id);if(!m)return;if(m.poi){poi.innerHTML="";pick(POI.findIndex(p=>p.id===m.poi))}else showMark(m.id)})};
+document.getElementById("mList").onclick=()=>showList();
 const dm=drawMarks;drawMarks=function(){dm();list()};list();
 document.getElementById("mAddMap").onclick=()=>{document.getElementById("markb").click();poi.innerHTML="";window.scrollTo({top:0,behavior:"smooth"})};
 const hb=document.getElementById("mAddHere");
