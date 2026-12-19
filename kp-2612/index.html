@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Phangan">
 <meta name="theme-color" content="#05242a">
 <link rel="apple-touch-icon" href="icon.png">
@@ -1281,4 +1281,12 @@ const closeM=()=>{clear();poi.innerHTML="";drawMarks()};
 cb.onclick=closeM;ms.addEventListener("click",e=>{if(e.target===ms)closeM()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&poi.innerHTML)closeM()});
 new MutationObserver(()=>{if(poi.innerHTML)sh.scrollTop=0}).observe(poi,{childList:true})}
-}</script><script>{const V="20261219104053";let busy=0;const chk=()=>{if(busy)return;busy=1;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(!j.v||j.v===V)return;const u=new URL(location.href);const k="kp_upd_"+j.v;if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString())}else if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,1);u.searchParams.set("r",Date.now());location.replace(u.toString())}}).catch(()=>{}).finally(()=>{busy=0})};chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});addEventListener("pageshow",chk);addEventListener("focus",chk);setInterval(()=>{if(!document.hidden)chk()},300000);}</script><script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></body></html>
+// Startansicht: Insel so groß wie möglich (Breite füllen), zwischen Titel und Leiste
+{const IB={x:42,y:24,w:477,h:553};
+const homeT=()=>{const pf=PXF()||0.7,b=svg.getBoundingClientRect(),W=b.width||innerWidth,H=b.height||innerHeight;
+const hd=(document.querySelector("header.top")||{}).offsetHeight||60,dk=(document.querySelector(".dock")||{}).offsetHeight||100;
+const kk=Math.max(1,Math.min(W/((IB.w+12)*pf),(H-hd-dk)/((IB.h+12)*pf)));
+return d3.zoomIdentity.translate(D.w/2,D.h/2+(hd-dk)/2/pf).scale(kk).translate(-(IB.x+IB.w/2),-(IB.y+IB.h/2))};
+requestAnimationFrame(()=>S.call(zoom.transform,homeT()));
+document.getElementById("zr").onclick=()=>{clear();poi.innerHTML="";S.transition().duration(700).call(zoom.transform,homeT())}}
+}</script><script>{const V="20261219104411";let busy=0;const chk=()=>{if(busy)return;busy=1;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(!j.v||j.v===V)return;const u=new URL(location.href);const k="kp_upd_"+j.v;if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString())}else if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,1);u.searchParams.set("r",Date.now());location.replace(u.toString())}}).catch(()=>{}).finally(()=>{busy=0})};chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});addEventListener("pageshow",chk);addEventListener("focus",chk);setInterval(()=>{if(!document.hidden)chk()},300000);}</script><script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></body></html>

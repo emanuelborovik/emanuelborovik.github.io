@@ -34,3 +34,11 @@ const closeM=()=>{clear();poi.innerHTML="";drawMarks()};
 cb.onclick=closeM;ms.addEventListener("click",e=>{if(e.target===ms)closeM()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&poi.innerHTML)closeM()});
 new MutationObserver(()=>{if(poi.innerHTML)sh.scrollTop=0}).observe(poi,{childList:true})}
+// Startansicht: Insel so groß wie möglich (Breite füllen), zwischen Titel und Leiste
+{const IB={x:42,y:24,w:477,h:553};
+const homeT=()=>{const pf=PXF()||0.7,b=svg.getBoundingClientRect(),W=b.width||innerWidth,H=b.height||innerHeight;
+const hd=(document.querySelector("header.top")||{}).offsetHeight||60,dk=(document.querySelector(".dock")||{}).offsetHeight||100;
+const kk=Math.max(1,Math.min(W/((IB.w+12)*pf),(H-hd-dk)/((IB.h+12)*pf)));
+return d3.zoomIdentity.translate(D.w/2,D.h/2+(hd-dk)/2/pf).scale(kk).translate(-(IB.x+IB.w/2),-(IB.y+IB.h/2))};
+requestAnimationFrame(()=>S.call(zoom.transform,homeT()));
+document.getElementById("zr").onclick=()=>{clear();poi.innerHTML="";S.transition().duration(700).call(zoom.transform,homeT())}}
