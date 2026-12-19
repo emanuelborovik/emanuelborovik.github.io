@@ -710,6 +710,9 @@ html.onlymine,html.onlymine body{height:100%;overflow:hidden;overscroll-behavior
 .onlymine .osm{bottom:calc(env(safe-area-inset-bottom) + 84px)!important}
 .onlymine .mhint{bottom:calc(env(safe-area-inset-bottom) + 96px)!important}
 .mtoast{bottom:calc(env(safe-area-inset-bottom) + 92px)}
+.mbak{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.mbak button{min-height:46px;border:0;border-radius:14px;background:var(--fill2);color:var(--sea);font:600 15px Outfit,system-ui,sans-serif}
+.mbak p{grid-column:1/-1;margin:2px 2px 0;color:var(--mut);font-size:13px;line-height:1.35}
 </style>
 <footer>Fahrzeiten, Preise und Termine sind Richtwerte, Stand Dezember 2026. Frag vor Ort kurz nach. Fotos von Wikimedia Commons, Urheber und Lizenz stehen jeweils am Bild.</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -1289,4 +1292,16 @@ const kk=Math.max(1,Math.min(W/((IB.w+12)*pf),(H-hd-dk)/((IB.h+12)*pf)));
 return d3.zoomIdentity.translate(D.w/2,D.h/2+(hd-dk)/2/pf).scale(kk).translate(-(IB.x+IB.w/2),-(IB.y+IB.h/2))};
 requestAnimationFrame(()=>S.call(zoom.transform,homeT()));
 document.getElementById("zr").onclick=()=>{clear();poi.innerHTML="";S.transition().duration(700).call(zoom.transform,homeT())}}
-}</script><script>{const V="20261219104411";let busy=0;const chk=()=>{if(busy)return;busy=1;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(!j.v||j.v===V)return;const u=new URL(location.href);const k="kp_upd_"+j.v;if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString())}else if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,1);u.searchParams.set("r",Date.now());location.replace(u.toString())}}).catch(()=>{}).finally(()=>{busy=0})};chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});addEventListener("pageshow",chk);addEventListener("focus",chk);setInterval(()=>{if(!document.hidden)chk()},300000);}</script><script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></body></html>
+// Sicherung: Spots als Datei speichern und wieder laden (iPhone löscht Daten mit dem Home-Symbol)
+{const exp=async()=>{const L=MARKS.filter(m=>m.id!=="tmp");const txt=JSON.stringify({app:"kp-spots",v:1,ts:Date.now(),marks:L},null,1);
+const d=new Date();const fn=`phangan-spots-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}.json`;
+try{const f=new File([txt],fn,{type:"application/json"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Meine Phangan-Spots"});return}}catch(e){if(e&&e.name==="AbortError")return}
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
+const inp=document.createElement("input");inp.type="file";inp.accept=".json,application/json,text/plain";inp.hidden=true;document.body.appendChild(inp);
+inp.onchange=async()=>{const f=inp.files[0];inp.value="";if(!f)return;try{const j=JSON.parse(await f.text());const L=Array.isArray(j)?j:j.marks;if(!Array.isArray(L))throw 0;
+const ids=new Set(MARKS.map(m=>m.id));let n=0;L.forEach(m=>{if(m&&m.id&&!ids.has(m.id)&&typeof m.x==="number"&&typeof m.y==="number"){MARKS.push(m);dbSave(m);n++}});
+count();drawMarks();showList();say(n?(n===1?"1 Spot geladen":n+" Spots geladen"):"Alle Spots waren schon da",2500)}catch(e){say("Die Datei konnte ich nicht lesen",2500)}};
+const sl=showList;showList=function(){sl();const b=poi.querySelector(".pc .b");if(!b)return;const r=document.createElement("div");r.className="mbak";
+r.innerHTML=`<button id="mExp">Sichern</button><button id="mImp">Laden</button><p>Deine Spots liegen nur auf diesem iPhone. Mit „Sichern“ speicherst du sie als Datei, zum Beispiel in Dateien oder iCloud.</p>`;b.appendChild(r);
+document.getElementById("mExp").onclick=exp;document.getElementById("mImp").onclick=()=>inp.click()}}
+}</script><script>{const V="20261219104903";let busy=0;const chk=()=>{if(busy)return;busy=1;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{if(!j.v||j.v===V)return;const u=new URL(location.href);const k="kp_upd_"+j.v;if(u.searchParams.get("v")!==j.v){u.searchParams.set("v",j.v);location.replace(u.toString())}else if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,1);u.searchParams.set("r",Date.now());location.replace(u.toString())}}).catch(()=>{}).finally(()=>{busy=0})};chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});addEventListener("pageshow",chk);addEventListener("focus",chk);setInterval(()=>{if(!document.hidden)chk()},300000);}</script><script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></body></html>

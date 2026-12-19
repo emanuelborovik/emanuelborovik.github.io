@@ -42,3 +42,15 @@ const kk=Math.max(1,Math.min(W/((IB.w+12)*pf),(H-hd-dk)/((IB.h+12)*pf)));
 return d3.zoomIdentity.translate(D.w/2,D.h/2+(hd-dk)/2/pf).scale(kk).translate(-(IB.x+IB.w/2),-(IB.y+IB.h/2))};
 requestAnimationFrame(()=>S.call(zoom.transform,homeT()));
 document.getElementById("zr").onclick=()=>{clear();poi.innerHTML="";S.transition().duration(700).call(zoom.transform,homeT())}}
+// Sicherung: Spots als Datei speichern und wieder laden (iPhone löscht Daten mit dem Home-Symbol)
+{const exp=async()=>{const L=MARKS.filter(m=>m.id!=="tmp");const txt=JSON.stringify({app:"kp-spots",v:1,ts:Date.now(),marks:L},null,1);
+const d=new Date();const fn=`phangan-spots-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}.json`;
+try{const f=new File([txt],fn,{type:"application/json"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Meine Phangan-Spots"});return}}catch(e){if(e&&e.name==="AbortError")return}
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
+const inp=document.createElement("input");inp.type="file";inp.accept=".json,application/json,text/plain";inp.hidden=true;document.body.appendChild(inp);
+inp.onchange=async()=>{const f=inp.files[0];inp.value="";if(!f)return;try{const j=JSON.parse(await f.text());const L=Array.isArray(j)?j:j.marks;if(!Array.isArray(L))throw 0;
+const ids=new Set(MARKS.map(m=>m.id));let n=0;L.forEach(m=>{if(m&&m.id&&!ids.has(m.id)&&typeof m.x==="number"&&typeof m.y==="number"){MARKS.push(m);dbSave(m);n++}});
+count();drawMarks();showList();say(n?(n===1?"1 Spot geladen":n+" Spots geladen"):"Alle Spots waren schon da",2500)}catch(e){say("Die Datei konnte ich nicht lesen",2500)}};
+const sl=showList;showList=function(){sl();const b=poi.querySelector(".pc .b");if(!b)return;const r=document.createElement("div");r.className="mbak";
+r.innerHTML=`<button id="mExp">Sichern</button><button id="mImp">Laden</button><p>Deine Spots liegen nur auf diesem iPhone. Mit „Sichern“ speicherst du sie als Datei, zum Beispiel in Dateien oder iCloud.</p>`;b.appendChild(r);
+document.getElementById("mExp").onclick=exp;document.getElementById("mImp").onclick=()=>inp.click()}}
