@@ -63,4 +63,5 @@ try{localStorage.setItem("kp_wipe1","1");localStorage.setItem("kp_restored1","1"
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 let lb=0;try{lb=+localStorage.getItem("kp_bak")||0}catch(e){}
 const last=Math.max(0,...MARKS.map(m=>m.ts||0));if(!done)lb=0;
-if(MARKS.length&&last>lb&&Date.now()-lb>6*864e5)setTimeout(()=>{if(toast.hidden)say("Tipp: Unter „Meine“ → „Sichern“ deine Spots als Datei sichern",5000)},done?2500:5000)}
+let sy=null;try{sy=localStorage.getItem("kp_sync")}catch(e){}
+if(!sy&&MARKS.length&&last>lb&&Date.now()-lb>6*864e5)setTimeout(()=>{const e=document.querySelector(".mtoast");if(e&&e.hidden){e.textContent="Tipp: Unter „Meine“ die Auto-Sicherung einrichten";e.hidden=false;setTimeout(()=>e.hidden=true,5000)}},done?2500:5000)}
